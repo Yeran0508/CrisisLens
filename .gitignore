@@ -1,0 +1,13 @@
+# Local task sign-up and planning notes
+/TASK_ASSIGNMENTS.md
+
+# Python-generated files
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+
+# Local environment and editor files
+.env
+.env.*
+.DS_Store
