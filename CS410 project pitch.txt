@@ -1,0 +1,5 @@
+Members：
+Peiyang Tian (tian32), Wei Liu (weil15), Ruixuan Zhang (rz44), Wenjie Che (wenjiec4), Yeran Zeng (yeranz2)
+
+Description：
+During disasters, public messages mix requests for help, available resources, damage reports, and general discussion. We propose CrisisLens, a text-mining and retrieval tool that organizes historical disaster messages by information type and supports focused search within relevant categories. We will compare BM25 ranking with TF-IDF-based cosine similarity for message retrieval. A classifier using TF-IDF features and logistic regression will assign information categories to messages, such as requests for help, rescue and donation efforts, and infrastructure damage. These predicted categories will support optional filtering and category-aware reranking. A web interface will allow users to select a disaster event, enter a query, and view ranked messages with their predicted categories. Finally we will evaluate retrieval performance using metrics such as Precision@K and nDCG@K.
