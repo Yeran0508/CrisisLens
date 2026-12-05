@@ -50,7 +50,7 @@ python3 scripts/build_annotation_pool.py \
 
 Each run file needs `query_id,message_id,rank,score`. Existing candidates and any saved annotations remain in the pool when it is rebuilt. The pool builder hides method names and gold labels from annotators. It assigns each candidate to two of the five teammates, yielding two independent judgments before disagreement resolution. Final `data/annotation/qrels.csv` is written only when every pooled candidate has a resolved relevance grade. B should use that file with `evaluation/queries.csv` for Precision@K and nDCG@K. Set `--per-run` to at least the largest evaluated K, and check all evaluated top-K messages appear in qrels.
 
-For the initial seed pool, independent AI agents filled the five local sheets as **draft labels**. Review all 150 rows in `data/annotation/AI_REVIEW.csv` using the rubric; resolve at least every disagreement in its `reviewed_relevance` column. Then run `python3 scripts/finalize_ai_review.py` to create reviewed qrels. The script records the number of explicit reviewer grades in `data/annotation/review_summary.json`. Do not describe AI agreements that were left blank as independently human-judged.
+For the initial seed pool, independent AI agents produced five **draft label** files in `data/annotation/ai_drafts/`; original `by_annotator/` sheets are preserved. Review all 150 rows in `data/annotation/AI_REVIEW.csv` using the rubric; resolve at least every disagreement in its `reviewed_relevance` column. Then run `python3 scripts/finalize_ai_review.py` to create reviewed qrels. The script records the number of explicit reviewer grades in `data/annotation/review_summary.json`. Do not describe AI agreements that were left blank as independently human-judged.
 
 ## Data redistribution
 

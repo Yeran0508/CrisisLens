@@ -30,7 +30,7 @@ python3 scripts/prepare_data.py
 python3 scripts/build_annotation_pool.py
 ```
 
-This creates `data/processed/corpus.csv` with `message_id,event_id,text,gold_label,split` and two-person relevance sheets under `data/annotation/by_annotator/`. The corpus has 76,478 cleaned messages from 19 events. See [the data contract](docs/DATA_PIPELINE.md), [data audit](reports/data_stats.md), and [annotation rubric](evaluation/ANNOTATION_GUIDELINES.md). The initial pool has AI draft labels for local review; human review and B/D retrieval runs are still needed before final retrieval metrics can be computed.
+This creates `data/processed/corpus.csv` with `message_id,event_id,text,gold_label,split` and two-person relevance sheets under `data/annotation/by_annotator/`. The corpus has 76,478 cleaned messages from 19 events. See [the data contract](docs/DATA_PIPELINE.md), [data audit](reports/data_stats.md), and [annotation rubric](evaluation/ANNOTATION_GUIDELINES.md). Independent AI draft labels for the initial pool are saved separately under `data/annotation/ai_drafts/`, with a combined `AI_REVIEW.csv` for human review. Human review and B/D retrieval runs are still needed before final retrieval metrics can be computed.
 
 ## Project status
 
