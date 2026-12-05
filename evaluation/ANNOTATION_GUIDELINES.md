@@ -31,3 +31,9 @@ Each UTF-8 CSV run file must have `query_id,message_id,rank,score` columns. `que
 ## Files and privacy
 
 The five personal CSV files and `qrels.csv` are under ignored `data/annotation/` because they contain tweet text. Share them with teammates using an agreed private channel. `evaluation/queries.csv` and this rubric are tracked in Git.
+
+## Current AI draft and human review
+
+The 150-candidate seed pool has five **independent AI draft** annotation files, with two ratings per candidate. These are provisional machine judgments, not completed human relevance labels. `data/annotation/AI_REVIEW.csv` shows the two grades side by side for every candidate. Review the text against the query and event. Fill `reviewed_relevance` with `0`, `1`, or `2` for every disagreement and for any agreement you want to change; add a `review_notes` explanation when useful. A blank `reviewed_relevance` on an agreement accepts the AI pair's common grade.
+
+After review, run `python3 scripts/finalize_ai_review.py`. It refuses to write `qrels.csv` while any disagreement is unresolved and records how many rows received an explicit reviewed grade. If you want to document that **all** rows received human review, enter a grade in `reviewed_relevance` for all 150 rows. Rebuild the candidate pool and repeat review after B/D run files add new candidates.
