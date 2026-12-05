@@ -30,7 +30,7 @@ python3 scripts/prepare_data.py
 python3 scripts/build_annotation_pool.py
 ```
 
-This creates `data/processed/corpus.csv` with `message_id,event_id,text,gold_label,split` and two-person relevance sheets under `data/annotation/by_annotator/`. The corpus has 76,478 cleaned messages from 19 events. See [the data contract](docs/DATA_PIPELINE.md), [data audit](reports/data_stats.md), and [annotation rubric](evaluation/ANNOTATION_GUIDELINES.md). Independent AI draft labels for the initial pool are saved separately under `data/annotation/ai_drafts/`, with a combined `AI_REVIEW.csv` for human review. Human review and B/D retrieval runs are still needed before final retrieval metrics can be computed.
+This creates `data/processed/corpus.csv` with `message_id,event_id,text,gold_label,split` and two-person relevance sheets under `data/annotation/by_annotator/`. The corpus has 76,478 cleaned messages from 19 events. See [the data contract](docs/DATA_PIPELINE.md), [data audit](reports/data_stats.md), and [annotation rubric](evaluation/ANNOTATION_GUIDELINES.md). [Provisional qrels for the initial lexical seed pool](evaluation/qrels_seed_provisional.csv) are available for integration checks. They cover 150 candidates: 3 user-reviewed grades, 18 assistant-AI adjudications, and 129 accepted agreements between two independent AI annotators. They are **not a fully human-reviewed retrieval gold standard**. Add B/D run candidates and judge them before reporting final retrieval metrics.
 
 ## Project status
 

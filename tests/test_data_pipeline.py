@@ -7,7 +7,7 @@ import tempfile
 import unittest
 
 from scripts.build_annotation_pool import ANNOTATORS, build, read_csv, write_csv
-from scripts.finalize_ai_review import finalize
+from scripts.finalize_review import finalize
 from scripts.merge_annotations import merge
 from scripts.prepare_data import prepare
 
@@ -87,7 +87,7 @@ class DataPipelineTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             pool = root / "pool.csv"
-            review = root / "AI_REVIEW.csv"
+            review = root / "review_sheet.csv"
             qrels = root / "qrels.csv"
             base = {"pool_id": "Q01:tw_1", "query_id": "Q01", "event_id": "flood", "query": "rescue boats", "category_hint": "requests_or_urgent_needs", "message_id": "tw_1", "text": "Need boat rescue"}
             write_csv(pool, tuple(base), [base])

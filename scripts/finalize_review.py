@@ -75,7 +75,7 @@ def finalize(review_path: Path, pool_path: Path, qrels_path: Path) -> dict[str, 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--review", type=Path, default=Path("data/annotation/AI_REVIEW.csv"))
+    parser.add_argument("--review", type=Path, default=Path("data/annotation/review_sheet.csv"))
     parser.add_argument("--pool", type=Path, default=Path("data/annotation/pool.csv"))
     parser.add_argument("--qrels", type=Path, default=Path("data/annotation/qrels.csv"))
     args = parser.parse_args()
