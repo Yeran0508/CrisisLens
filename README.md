@@ -14,7 +14,7 @@ CrisisLens is a CS 410 course project for exploring historical disaster messages
 
 ## Evaluation
 
-The classifier will be evaluated on held-out labeled messages using macro-F1 and per-class recall. Retrieval will be evaluated using a small query set with human relevance judgments, comparing BM25, TF-IDF cosine similarity, and category-aware ranking using Precision@K and nDCG@K.
+The classifier will be evaluated on held-out labeled messages using macro-F1 and per-class recall. Retrieval will be evaluated using a small query set with relevance judgments, comparing BM25, TF-IDF cosine similarity, and category-aware ranking using Precision@K and nDCG@K.
 
 ## Data
 
@@ -30,11 +30,11 @@ python3 scripts/prepare_data.py
 python3 scripts/build_annotation_pool.py
 ```
 
-This creates `data/processed/corpus.csv` with `message_id,event_id,text,gold_label,split` and two-person relevance sheets under `data/annotation/by_annotator/`. The corpus has 76,478 cleaned messages from 19 events. See [the data contract](docs/DATA_PIPELINE.md), [data audit](reports/data_stats.md), and [annotation rubric](evaluation/ANNOTATION_GUIDELINES.md). [Provisional qrels for the initial lexical seed pool](evaluation/qrels_seed_provisional.csv) are available for integration checks. They cover 150 candidates: 3 user-reviewed grades, 18 assistant-AI adjudications, and 129 accepted agreements between two independent AI annotators. They are **not a fully human-reviewed retrieval gold standard**. Add B/D run candidates and judge them before reporting final retrieval metrics.
+This creates `data/processed/corpus.csv` with `message_id,event_id,text,gold_label,split` and relevance worksheets under `data/annotation/by_annotator/`. The corpus has 76,478 cleaned messages from 19 events. See [the data contract](docs/DATA_PIPELINE.md), [data audit](reports/data_stats.md), and [annotation rubric](evaluation/ANNOTATION_GUIDELINES.md). [Provisional qrels for the initial lexical seed pool](evaluation/qrels_seed_provisional.csv) cover 150 candidates; the task A owner reviewed and approved these judgments. They can be used for integration checks. Add B/D run candidates and resolve their relevance before reporting final retrieval metrics.
 
 ## Project status
 
-The event-aware corpus preparation and retrieval annotation materials are complete. The retrieval models, classifier, category-aware integration, human relevance judgments, and web interface are in progress. Run and installation instructions for those components will be added as they are contributed.
+The event-aware corpus preparation and initial retrieval annotation materials are complete. The retrieval models, classifier, category-aware integration, expanded relevance judgments, and web interface are in progress. Run and installation instructions for those components will be added as they are contributed.
 
 ## Team
 

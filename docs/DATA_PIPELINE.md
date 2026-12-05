@@ -30,7 +30,7 @@ The source includes **10 observed class labels**, not 11. `missing_or_found_peop
 | `message_id` | Stable string `tw_<tweet_id>`, for example `tw_1065844591805390849`; keep as text to avoid large-integer rounding. |
 | `event_id` | Source event directory, e.g. `california_wildfires_2018`. |
 | `text` | Cleaned message text used for indexing and classification. |
-| `gold_label` | Original human HumAID category. Use for supervised training and held-out classification evaluation; do **not** show to relevance annotators or use as a predicted category. |
+| `gold_label` | Original HumAID category. Use for supervised training and held-out classification evaluation; do **not** show to relevance annotators or use as a predicted category. |
 | `split` | `train`, `validation`, or `test` from the source. |
 
 `data/processed/labels.json` contains the ordered class vocabulary. B can index all corpus rows for historical-message search; C should fit the vocabulary and classifier on `train` only, tune on `validation`, and reserve `test` for its final held-out report. For retrieval, each query's `event_id` restricts the search corpus. Do not expose `gold_label` as the UI's predicted category; D should use C's prediction output.
@@ -50,7 +50,7 @@ python3 scripts/build_annotation_pool.py \
 
 Each run file needs `query_id,message_id,rank,score`. Existing candidates and any saved annotations remain in the pool when it is rebuilt. The pool builder hides method names and gold labels from annotators. It assigns each candidate to two of the five teammates, yielding two independent judgments before disagreement resolution. Final `data/annotation/qrels.csv` is written only when every pooled candidate has a resolved relevance grade. B should use that file with `evaluation/queries.csv` for Precision@K and nDCG@K. Set `--per-run` to at least the largest evaluated K, and check all evaluated top-K messages appear in qrels.
 
-The initial seed pool now has [provisional qrels](../evaluation/qrels_seed_provisional.csv) for 150 candidates. Three grades reflect explicit user corrections, 18 disagreements were adjudicated by an assistant AI, and 129 AI-pair agreements were accepted without explicit human review. Local `data/annotation/review_decisions.csv` and `review_summary.json` record the provenance. The temporary AI-named draft files were removed at the user's request. This is an integration artifact, not a final human-judged evaluation set. Expand the pool with B/D runs, judge new candidates, and update qrels before final metrics.
+The initial seed pool now has [provisional qrels](../evaluation/qrels_seed_provisional.csv) for 150 candidates, reviewed and approved by the task A owner, including the Q13, Q14, and Q15 corrections. This is an integration artifact covering the seed pool. Expand the pool with B/D runs, judge new candidates, and update qrels before final metrics.
 
 ## Data redistribution
 

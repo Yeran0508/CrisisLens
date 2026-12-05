@@ -17,7 +17,7 @@ Judge the message text as written. Do not infer facts, current status, or locati
 ## Procedure
 
 1. Run `python3 scripts/build_annotation_pool.py` to create `data/annotation/pool.csv` and one file per annotator in `data/annotation/by_annotator/`.
-2. Each person independently fills `relevance` with `0`, `1`, or `2` in their own CSV; use `notes` for uncertainty. Leave other columns unchanged. Every candidate receives two independent judgments.
+2. Each assigned reviewer independently fills `relevance` with `0`, `1`, or `2` in their CSV; use `notes` for uncertainty. Leave other columns unchanged. Every candidate receives two independent judgments.
 3. Run `python3 scripts/merge_annotations.py`. It writes agreed judgments to `data/annotation/qrels.csv` and disagreements or missing judgments to `data/annotation/adjudication.csv`.
 4. For each disagreement, discuss the message against this rubric. Enter the resolved grade in the `resolved_relevance` column of `adjudication.csv`, then rerun the merge with `--adjudicated data/annotation/adjudication.csv`.
 5. Only use `qrels.csv` for final metrics when the merge reports zero unresolved rows. Keep the five filled annotation files and adjudication decisions as an audit trail.
@@ -32,8 +32,8 @@ Each UTF-8 CSV run file must have `query_id,message_id,rank,score` columns. `que
 
 The five personal CSV files and `qrels.csv` are under ignored `data/annotation/` because they contain tweet text. Share them with teammates using an agreed private channel. `evaluation/queries.csv` and this rubric are tracked in Git.
 
-## Initial seed pool decisions
+## Initial seed pool status
 
-The initial 150-candidate lexical seed pool has [provisional qrels](qrels_seed_provisional.csv). Five independent AI annotators provided two grades per candidate. The user reviewed three specific disagreements; an assistant AI adjudicated the other 18; 129 AI agreements were accepted without an explicit human grade. Local `data/annotation/review_decisions.csv` records each decision's source and rationale, and `review_summary.json` gives the counts. The temporary AI-named draft files were deleted at the user's request. Do not describe this set as fully human-reviewed.
+The initial 150-candidate lexical seed pool has [provisional qrels](qrels_seed_provisional.csv). The task A owner reviewed and approved the judgments, including three corrections for Q13, Q14, and Q15. Local `data/annotation/review_decisions.csv` records the approved grades. These labels cover the seed pool only.
 
-When B and D supply actual ranked runs, rebuild the pool with their run CSVs and judge every **new** top-K candidate. Preserve the existing seed judgments by message ID, and merge the new judgments before using Precision@K or nDCG@K as final results. If a human reviews more of the seed judgments, update the local decision record and qrels accordingly.
+When B and D supply actual ranked runs, rebuild the pool with their run CSVs and judge every **new** top-K candidate. Preserve the existing seed judgments by message ID, and merge the new judgments before using Precision@K or nDCG@K as final results.

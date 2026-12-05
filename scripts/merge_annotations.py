@@ -1,4 +1,4 @@
-"""Merge independent relevance grades and list cases needing human resolution."""
+"""Merge independent relevance grades and list cases needing resolution."""
 
 from __future__ import annotations
 
