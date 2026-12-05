@@ -16,6 +16,12 @@ CrisisLens is a CS 410 course project for exploring historical disaster messages
 
 The classifier will be evaluated on held-out labeled messages using macro-F1 and per-class recall. Retrieval will be evaluated using a small query set with human relevance judgments, comparing BM25, TF-IDF cosine similarity, and category-aware ranking using Precision@K and nDCG@K.
 
+## Data
+
+The event-wise data comes from [QCRI/HumAID-events](https://huggingface.co/datasets/QCRI/HumAID-events), published by the dataset authors. It contains 19 event directories with `train.json`, `dev.json`, and `test.json` files. Each message has a `tweet_id`, `tweet_text`, and `class_label`; the event is given by its directory name. No API key is needed.
+
+Download a local copy with `python3 scripts/download_humaid_events.py`. The files are saved under `data/humaid_events/`, which is excluded from Git. Consult the source dataset's terms before redistributing its contents.
+
 ## Project status
 
 Initial environment setup, HumAID exploration, label inspection, and preliminary preprocessing are complete. The retrieval models, classifier, category-aware integration, relevance judgments, and web interface are in progress. Run and installation instructions will be added as implementation files are contributed.
