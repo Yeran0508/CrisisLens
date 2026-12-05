@@ -36,9 +36,13 @@ This creates `data/processed/corpus.csv` with `message_id,event_id,text,gold_lab
 
 After building the corpus, run `python3 scripts/retrieval.py` to write the BM25 and TF-IDF results for `evaluation/queries.csv` to `evaluation/runs/`. See [the retrieval notes](docs/RETRIEVAL.md) for the file format, the `search(event, query, method, top_k)` interface and the parameters.
 
+## Search API
+
+The FastAPI service joins retrieval hits with the predicted categories by message ID. It supports BM25 and TF-IDF with optional category filtering or boosting. See [the API guide](api/README.md) for startup, browser requests, and evaluation exports.
+
 ## Project status
 
-The event-aware corpus preparation and initial retrieval annotation materials are complete. The retrieval models, classifier, category-aware integration, expanded relevance judgments, and web interface are in progress. Run and installation instructions for those components will be added as they are contributed.
+The corpus pipeline, baseline retrieval, classifier, and category-aware API are available. Expanded relevance judgments and the web interface are in progress.
 
 ## Team
 
