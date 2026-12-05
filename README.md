@@ -38,7 +38,7 @@ After building the corpus, run `python3 scripts/retrieval.py` to write the BM25 
 
 ## Search API
 
-The FastAPI service joins retrieval hits with the predicted categories by message ID. It supports BM25 and TF-IDF with optional category filtering or boosting. See [the API guide](api/README.md) for startup, browser requests, and evaluation exports.
+The FastAPI service joins retrieval hits with the predicted categories by message ID. It supports BM25 and TF-IDF with optional category filtering or boosting. Startup instructions, browser examples, and evaluation exports are in the [API guide](docs/API.md).
 
 ## Project status
 
