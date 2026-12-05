@@ -1,0 +1,11 @@
+gold_label,caution_and_advice,displaced_people_and_evacuations,infrastructure_and_utility_damage,injured_or_dead_people,missing_or_found_people,not_humanitarian,other_relevant_information,requests_or_urgent_needs,rescue_volunteering_or_donation_effort,sympathy_and_support
+caution_and_advice,740,22,51,4,1,29,183,13,16,11
+displaced_people_and_evacuations,11,703,9,6,0,11,20,5,20,5
+infrastructure_and_utility_damage,44,6,1329,20,3,49,123,4,12,27
+injured_or_dead_people,5,4,22,1313,14,37,18,5,15,14
+missing_or_found_people,0,0,0,10,55,1,5,0,1,0
+not_humanitarian,30,4,48,37,1,743,266,30,54,32
+other_relevant_information,239,22,160,28,2,374,1235,39,237,71
+requests_or_urgent_needs,15,3,7,4,0,21,23,334,98,16
+rescue_volunteering_or_donation_effort,43,47,45,19,3,65,283,176,3425,112
+sympathy_and_support,17,11,24,23,2,40,63,76,138,1378
