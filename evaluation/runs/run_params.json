@@ -1,0 +1,6 @@
+{
+  "top_k": 100,
+  "bm25_k1": 1.2,
+  "bm25_b": 0.75,
+  "tfidf": "sublinear tf, smooth idf, L2 cosine"
+}

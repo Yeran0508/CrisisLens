@@ -1,0 +1,20 @@
+{
+  "split_sizes": {
+    "train": 53527,
+    "test": 15159,
+    "validation": 7792
+  },
+  "trials": [
+    {
+      "class_weight": null,
+      "validation_macro_f1": 0.7143112832188604
+    },
+    {
+      "class_weight": "balanced",
+      "validation_macro_f1": 0.7211472788643858
+    }
+  ],
+  "selected_class_weight": "balanced",
+  "vocabulary_size": 119808,
+  "test_macro_f1": 0.7255290182800488
+}

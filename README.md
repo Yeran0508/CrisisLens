@@ -14,11 +14,31 @@ CrisisLens is a CS 410 course project for exploring historical disaster messages
 
 ## Evaluation
 
-The classifier will be evaluated on held-out labeled messages using macro-F1 and per-class recall. Retrieval will be evaluated using a small query set with human relevance judgments, comparing BM25, TF-IDF cosine similarity, and category-aware ranking using Precision@K and nDCG@K.
+The classifier will be evaluated on held-out labeled messages using macro-F1 and per-class recall. Retrieval will be evaluated using a small query set with relevance judgments, comparing BM25, TF-IDF cosine similarity, and category-aware ranking using Precision@K and nDCG@K.
+
+## Data
+
+The event-wise data comes from [QCRI/HumAID-events](https://huggingface.co/datasets/QCRI/HumAID-events), published by the dataset authors. It contains 19 event directories with `train.json`, `dev.json`, and `test.json` files. Each message has a `tweet_id`, `tweet_text`, and `class_label`; the event is given by its directory name. No API key is needed.
+
+Download a local copy with `python3 scripts/download_humaid_events.py`. The files are saved under `data/humaid_events/`, which is excluded from Git. Consult the source dataset's terms before redistributing its contents.
+
+To reproduce the completed A data pipeline, run:
+
+```bash
+python3 scripts/download_humaid_events.py
+python3 scripts/prepare_data.py
+python3 scripts/build_annotation_pool.py
+```
+
+This creates `data/processed/corpus.csv` with `message_id,event_id,text,gold_label,split` and relevance worksheets under `data/annotation/by_annotator/`. The corpus has 76,478 cleaned messages from 19 events. See [the data contract](docs/DATA_PIPELINE.md), [data audit](reports/data_stats.md), and [annotation rubric](evaluation/ANNOTATION_GUIDELINES.md). [Provisional qrels for the initial lexical seed pool](evaluation/qrels_seed_provisional.csv) cover 150 candidates; the task A owner reviewed and approved these judgments. They can be used for integration checks. Add B/D run candidates and resolve their relevance before reporting final retrieval metrics.
+
+## Baseline retrieval
+
+After building the corpus, run `python3 scripts/retrieval.py` to write the BM25 and TF-IDF results for `evaluation/queries.csv` to `evaluation/runs/`. See [the retrieval notes](docs/RETRIEVAL.md) for the file format, the `search(event, query, method, top_k)` interface and the parameters.
 
 ## Project status
 
-Initial environment setup, HumAID exploration, label inspection, and preliminary preprocessing are complete. The retrieval models, classifier, category-aware integration, relevance judgments, and web interface are in progress. Run and installation instructions will be added as implementation files are contributed.
+The event-aware corpus preparation and initial retrieval annotation materials are complete. The retrieval models, classifier, category-aware integration, expanded relevance judgments, and web interface are in progress. Run and installation instructions for those components will be added as they are contributed.
 
 ## Team
 
