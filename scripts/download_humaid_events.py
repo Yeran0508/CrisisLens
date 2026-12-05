@@ -8,8 +8,9 @@ import subprocess
 import urllib.parse
 
 
-API = "https://huggingface.co/api/datasets/QCRI/HumAID-events/tree/main?recursive=true"
-BASE = "https://huggingface.co/datasets/QCRI/HumAID-events/resolve/main/"
+REVISION = "2e7ea23332006f075068b90d401b178d847b447a"
+API = f"https://huggingface.co/api/datasets/QCRI/HumAID-events/tree/{REVISION}?recursive=true"
+BASE = f"https://huggingface.co/datasets/QCRI/HumAID-events/resolve/{REVISION}/"
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("--output", type=Path, default=Path("data/humaid_events"))
 DEST = parser.parse_args().output

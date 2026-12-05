@@ -22,9 +22,19 @@ The event-wise data comes from [QCRI/HumAID-events](https://huggingface.co/datas
 
 Download a local copy with `python3 scripts/download_humaid_events.py`. The files are saved under `data/humaid_events/`, which is excluded from Git. Consult the source dataset's terms before redistributing its contents.
 
+To reproduce the completed A data pipeline, run:
+
+```bash
+python3 scripts/download_humaid_events.py
+python3 scripts/prepare_data.py
+python3 scripts/build_annotation_pool.py
+```
+
+This creates `data/processed/corpus.csv` with `message_id,event_id,text,gold_label,split` and blank, two-person relevance sheets under `data/annotation/by_annotator/`. The corpus has 76,478 cleaned messages from 19 events. See [the data contract](docs/DATA_PIPELINE.md), [data audit](reports/data_stats.md), and [annotation rubric](evaluation/ANNOTATION_GUIDELINES.md). Human relevance judgments and B/D retrieval runs are still needed before final retrieval metrics can be computed.
+
 ## Project status
 
-Initial environment setup, HumAID exploration, label inspection, and preliminary preprocessing are complete. The retrieval models, classifier, category-aware integration, relevance judgments, and web interface are in progress. Run and installation instructions will be added as implementation files are contributed.
+The event-aware corpus preparation and retrieval annotation materials are complete. The retrieval models, classifier, category-aware integration, human relevance judgments, and web interface are in progress. Run and installation instructions for those components will be added as they are contributed.
 
 ## Team
 

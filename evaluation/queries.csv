@@ -1,0 +1,16 @@
+query_id,event_id,query,category_hint,scenario
+Q01,california_wildfires_2018,evacuation orders and shelters,displaced_people_and_evacuations,Find where evacuees can go
+Q02,california_wildfires_2018,missing people after Camp Fire,missing_or_found_people,Find reports of missing people
+Q03,california_wildfires_2018,death toll and injuries,injured_or_dead_people,Find casualty reports
+Q04,hurricane_harvey_2017,flooded roads and damaged bridges,infrastructure_and_utility_damage,Find transport damage
+Q05,hurricane_harvey_2017,stranded families need boat rescue,requests_or_urgent_needs,Find urgent rescue needs
+Q06,hurricane_irma_2017,donate supplies and relief funds,rescue_volunteering_or_donation_effort,Find resource offers and donations
+Q07,hurricane_maria_2017,power outage and electricity restoration,infrastructure_and_utility_damage,Find utility damage and recovery
+Q08,hurricane_florence_2018,evacuation warning and safety advice,caution_and_advice,Find safety instructions
+Q09,hurricane_dorian_2019,evacuation shelter locations,displaced_people_and_evacuations,Find shelter information
+Q10,kerala_floods_2018,people trapped need rescue boats,requests_or_urgent_needs,Find urgent help requests
+Q11,cyclone_idai_2019,clean water and food needed,requests_or_urgent_needs,Find requests for basic supplies
+Q12,puebla_mexico_earthquake_2017,collapsed buildings and structural damage,infrastructure_and_utility_damage,Find earthquake damage reports
+Q13,canada_wildfires_2016,evacuation centres for residents,displaced_people_and_evacuations,Find evacuation support
+Q14,ecuador_earthquake_2016,aftershock warnings and safety advice,caution_and_advice,Find safety warnings
+Q15,srilanka_floods_2017,flood relief donations and volunteers,rescue_volunteering_or_donation_effort,Find donation or volunteer offers
