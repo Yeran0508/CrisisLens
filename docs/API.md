@@ -2,7 +2,7 @@
 
 ## Run locally
 
-Run the following commands from the repository root. Install the API dependencies first.
+Use Python 3.12. The API has been tested with Python 3.12.16. Run `python --version` to confirm that your terminal is using Python 3.12 before installing dependencies. Run the following commands from the repository root.
 
 ```powershell
 python -m pip install -r api/requirements.txt
@@ -27,22 +27,22 @@ Try requests in [Swagger UI](http://127.0.0.1:8000/docs).
 
 ## Endpoints
 
-| Endpoint | Response |
-| --- | --- |
-| `GET /events` | List of events with `event_id` and `name` |
-| `GET /categories` | List of predicted category IDs |
-| `GET /search` | Ranked messages with their text, predicted categories, and scores |
+| Endpoint          | Response                                                          |
+| ----------------- | ----------------------------------------------------------------- |
+| `GET /events`     | List of events with `event_id` and `name`                         |
+| `GET /categories` | List of predicted category IDs                                    |
+| `GET /search`     | Ranked messages with their text, predicted categories, and scores |
 
 ### Search parameters
 
-| Parameter | Behavior |
-| --- | --- |
-| `event` | Required. Use an `event_id` from `/events`. |
-| `query` | Required. Search terms, such as `death toll and injuries`. |
-| `method` | `bm25` (default) or `tfidf` (TF-IDF cosine similarity). |
-| `category` | Optional. Use a category ID from `/categories`. Omitting it returns the original retrieval order. |
-| `mode` | `filter` (default) keeps messages in the selected category. `boost` increases their ranking scores. Applies when `category` is supplied. |
-| `top_k` | Maximum number of results. Positive integer, defaults to `10`. |
+| Parameter  | Behavior                                                                                                                                 |
+| ---------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| `event`    | Required. Use an `event_id` from `/events`.                                                                                              |
+| `query`    | Required. Search terms, such as `death toll and injuries`.                                                                               |
+| `method`   | `bm25` (default) or `tfidf` (TF-IDF cosine similarity).                                                                                  |
+| `category` | Optional. Use a category ID from `/categories`. Omitting it returns the original retrieval order.                                        |
+| `mode`     | `filter` (default) keeps messages in the selected category. `boost` increases their ranking scores. Applies when `category` is supplied. |
+| `top_k`    | Maximum number of results. Positive integer, defaults to `10`.                                                                           |
 
 Blank queries, queries with no matches, and filters that remove every match return `200` with an empty `results` array. Unknown event or category IDs return `404`. Missing required parameters or invalid values for `method`, `mode`, or `top_k` return `422`.
 
@@ -95,17 +95,17 @@ Populate the event and category selectors from `/events` and `/categories`. The 
 
 ```javascript
 const params = new URLSearchParams({
-  event: 'california_wildfires_2018',
-  query: 'death toll and injuries',
-  method: 'bm25',
-  category: 'injured_or_dead_people',
-  mode: 'boost',
-  top_k: '10',
-})
-const response = await fetch(`http://127.0.0.1:8000/search?${params}`)
-const data = await response.json()
-if (!response.ok) throw new Error(JSON.stringify(data.detail))
-const { results } = data
+  event: "california_wildfires_2018",
+  query: "death toll and injuries",
+  method: "bm25",
+  category: "injured_or_dead_people",
+  mode: "boost",
+  top_k: "10",
+});
+const response = await fetch(`http://127.0.0.1:8000/search?${params}`);
+const data = await response.json();
+if (!response.ok) throw new Error(JSON.stringify(data.detail));
+const { results } = data;
 ```
 
 ## Evaluation exports
