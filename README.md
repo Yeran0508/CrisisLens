@@ -2,9 +2,9 @@
 
 **Disaster Message Classification and Retrieval**
 
-CrisisLens is a CS 410 course project for exploring historical disaster messages from the HumAID dataset. The planned application lets a user select a disaster event, search messages by keywords, and inspect ranked results with predicted information categories. A selected category can be used to filter results or adjust their ranking.
+CrisisLens is a CS 410 course project for exploring historical disaster messages from the HumAID dataset. The application lets a user select a disaster event, search messages by keywords, and inspect ranked results with predicted information categories. A selected category can be used to filter results or adjust their ranking.
 
-## Planned approach
+## Approach
 
 - **Data:** Clean HumAID messages and construct a corpus for each disaster event.
 - **Retrieval:** Compare BM25 with TF-IDF cosine similarity.
@@ -42,7 +42,17 @@ The FastAPI service joins retrieval hits with the predicted categories by messag
 
 ## Project status
 
-The corpus pipeline, baseline retrieval, classifier, and category-aware API are available. Expanded relevance judgments and the web interface are in progress.
+The corpus pipeline, baseline retrieval, classifier, category-aware API, and search web interface are available. Expanded relevance judgments, final retrieval metrics, and the recorded demonstration are still in progress.
+
+## Web interface
+
+The lightweight interface in `frontend/` supports event search, BM25 and TF-IDF, predicted-category filtering and boosting, and ranked message details. See [frontend startup and usage](docs/FRONTEND.md) to run it with the real API. No frontend build or package installation is required.
+
+- [User guide](docs/USER_GUIDE.md): start the software, search, interpret results and resolve common problems.
+- [Demonstration script](docs/DEMO_SCRIPT.md): a reproducible walkthrough with English narration and operator notes.
+- [Recording checklist and material inventory](docs/RECORDING_CHECKLIST.md): preparation checks and the remaining recording, upload and access checks.
+
+The demonstration video has not been recorded or uploaded yet. Its Illinois Media Space link will be added after recording and access verification.
 
 ## Team
 

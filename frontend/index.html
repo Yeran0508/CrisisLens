@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Search historical HumAID disaster messages with BM25, TF-IDF, and predicted category filters.">
+  <meta name="color-scheme" content="light">
+  <title>CrisisLens · Disaster message search</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#results-heading">Skip to results</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="./" aria-label="CrisisLens home">
+        <span class="brand-mark" aria-hidden="true"><span></span></span>
+        <span>Crisis<span class="brand-accent">Lens</span></span>
+      </a>
+      <span class="header-caption">HISTORICAL DISASTER MESSAGES</span>
+      <button id="help-open" class="button button-quiet" type="button">How to use</button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <section class="intro" aria-labelledby="page-heading">
+      <div><p class="eyebrow">HUMAID ARCHIVE</p><h1 id="page-heading">Find the messages that matter.</h1>
+        <p class="intro-copy">Explore disaster reports by event, keywords and predicted information category.</p></div>
+      <p id="catalog-status" class="catalog-status" role="status">Loading search options…</p>
+    </section>
+
+    <div id="connection-error" class="notice notice-error" hidden>
+      <div><strong>Search is unavailable</strong><p id="connection-message" role="alert"></p></div>
+      <button id="reload-options" class="button button-secondary" type="button">Reload options</button>
+    </div>
+
+    <div class="search-layout">
+      <aside class="search-panel" aria-labelledby="controls-heading">
+        <div class="panel-heading"><h2 id="controls-heading">Search settings</h2><span class="small-label">Event-based retrieval</span></div>
+        <form id="search-form" novalidate>
+          <fieldset id="search-fields" disabled>
+            <legend class="sr-only">Message search</legend>
+            <div class="field"><label for="event">Disaster event</label><div class="select-wrap"><select id="event" name="event" required><option value="">Loading events…</option></select></div></div>
+            <div class="field"><label for="query">Keywords</label><input id="query" name="query" type="search" placeholder="e.g. death toll and injuries" autocomplete="off" required aria-describedby="query-hint query-error"><p id="query-hint" class="field-hint">Describe what you are looking for.</p><p id="query-error" class="field-error" hidden></p></div>
+            <div class="field-pair">
+              <div class="field"><label for="method">Method</label><div class="select-wrap"><select id="method" name="method"><option value="bm25">BM25</option><option value="tfidf">TF-IDF</option></select></div></div>
+              <div class="field"><label for="top-k">Result limit</label><div class="select-wrap"><select id="top-k" name="top_k"><option value="10">10</option><option value="20">20</option><option value="50">50</option></select></div></div>
+            </div>
+            <div class="field"><label for="category">Predicted category</label><div class="select-wrap"><select id="category" name="category"><option value="">All categories</option></select></div></div>
+            <div class="field"><label for="mode">Category mode</label><div class="select-wrap"><select id="mode" name="mode" disabled aria-describedby="mode-hint"><option value="filter">Filter · keep this category</option><option value="boost">Boost · prioritize this category</option></select></div><p id="mode-hint" class="field-hint">Choose a category to enable filtering or boosting.</p></div>
+            <button id="search-button" class="button button-primary search-button" type="submit"><span class="search-symbol" aria-hidden="true"></span><span id="search-button-label">Search messages</span></button>
+          </fieldset>
+        </form>
+        <p class="panel-footnote">Categories are model predictions. Search scores measure relevance, not confidence.</p>
+      </aside>
+
+      <section class="results-panel" aria-labelledby="results-heading">
+        <div class="results-heading-row"><h2 id="results-heading" tabindex="-1">Results</h2><span id="result-count" class="result-count" hidden></span></div>
+        <div id="applied-filters" class="applied-filters" hidden></div>
+        <p id="pending-changes" class="pending-changes" hidden>Settings changed. Search to apply them.</p>
+        <p id="result-announcement" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></p>
+
+        <div id="search-error" class="notice notice-error" hidden>
+          <div><strong>We could not finish that search</strong><p id="search-error-message" role="alert"></p></div>
+          <button id="retry-search" class="button button-secondary" type="button">Try again</button>
+        </div>
+        <p id="previous-results" class="previous-results" hidden>The results below are from your last successful search.</p>
+
+        <div id="loading" class="loading-state" hidden><span class="spinner" aria-hidden="true"></span><p>Searching the selected event…</p></div>
+        <div id="welcome" class="empty-state welcome-state">
+          <span class="welcome-symbol" aria-hidden="true"><span></span></span>
+          <h3>A clearer view of the archive.</h3>
+          <p>Choose a disaster event and search for shelter, urgent needs, damage or another topic.</p>
+          <button id="example-search" class="button button-secondary" type="button" hidden>Try a wildfire search</button>
+          <span id="example-caption" class="example-caption" hidden>California Wildfires 2018 · death toll and injuries</span>
+        </div>
+        <div id="empty" class="empty-state" hidden><span class="empty-symbol" aria-hidden="true">∅</span><h3>No matching messages</h3><p id="empty-copy">Try broader keywords or a different event.</p><button id="clear-category" class="button button-secondary" type="button" hidden>Search all categories</button></div>
+        <ol id="results-list" class="results-list" aria-label="Ranked messages" hidden></ol>
+      </section>
+    </div>
+    <footer class="site-footer"><span>CrisisLens · CS 410</span><span>Historical HumAID messages · predicted categories</span></footer>
+  </main>
+
+  <dialog id="help-dialog" aria-labelledby="help-heading">
+    <div class="dialog-heading"><h2 id="help-heading">Using CrisisLens</h2><button id="help-close" class="button button-quiet" type="button">Close</button></div>
+    <ol class="help-steps"><li>Select a disaster event and enter keywords.</li><li>Choose BM25 or TF-IDF, then search. Use the same event and query to compare their rankings.</li><li>Select a predicted category. <strong>Filter</strong> keeps matching messages. <strong>Boost</strong> multiplies that category’s ranking score by 1.5 before sorting.</li><li>Expand a message’s details to see the original retrieval score, ranking score and message ID.</li></ol>
+    <p>All searches use historical messages. Category labels are predictions and may be incorrect. Scores from different retrieval methods are on different scales.</p>
+  </dialog>
+  <noscript><p class="noscript-notice">Enable JavaScript to load events and search messages.</p></noscript>
+</body>
+</html>
