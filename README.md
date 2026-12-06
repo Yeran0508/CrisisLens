@@ -32,9 +32,17 @@ python3 scripts/build_annotation_pool.py
 
 This creates `data/processed/corpus.csv` with `message_id,event_id,text,gold_label,split` and relevance worksheets under `data/annotation/by_annotator/`. The corpus has 76,478 cleaned messages from 19 events. See [the data contract](docs/DATA_PIPELINE.md), [data audit](reports/data_stats.md), and [annotation rubric](evaluation/ANNOTATION_GUIDELINES.md). [Provisional qrels for the initial lexical seed pool](evaluation/qrels_seed_provisional.csv) cover 150 candidates; the task A owner reviewed and approved these judgments. They can be used for integration checks. Add B/D run candidates and resolve their relevance before reporting final retrieval metrics.
 
+## Baseline retrieval
+
+After building the corpus, run `python3 scripts/retrieval.py` to write the BM25 and TF-IDF results for `evaluation/queries.csv` to `evaluation/runs/`. See [the retrieval notes](docs/RETRIEVAL.md) for the file format, the `search(event, query, method, top_k)` interface and the parameters.
+
+## Search API
+
+The FastAPI service joins retrieval hits with the predicted categories by message ID. It supports BM25 and TF-IDF with optional category filtering or boosting. Startup instructions, browser examples, and evaluation exports are in the [API guide](docs/API.md).
+
 ## Project status
 
-The event-aware corpus preparation and initial retrieval annotation materials are complete. The retrieval models, classifier, category-aware integration, expanded relevance judgments, and web interface are in progress. Run and installation instructions for those components will be added as they are contributed.
+The corpus pipeline, baseline retrieval, classifier, and category-aware API are available. Expanded relevance judgments and the web interface are in progress.
 
 ## Team
 
