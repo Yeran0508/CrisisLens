@@ -16,6 +16,8 @@ CrisisLens is a CS 410 course project for exploring historical disaster messages
 
 The classifier will be evaluated on held-out labeled messages using macro-F1 and per-class recall. Retrieval will be evaluated using a small query set with relevance judgments, comparing BM25, TF-IDF cosine similarity, and category-aware ranking using Precision@K and nDCG@K.
 
+The fixed Top-10 retrieval runs and complete relevance labels are described in [the evaluation handoff](evaluation/TOP10_HANDOFF.md). B can use those files to compute the three-method comparison.
+
 ## Data
 
 The event-wise data comes from [QCRI/HumAID-events](https://huggingface.co/datasets/QCRI/HumAID-events), published by the dataset authors. It contains 19 event directories with `train.json`, `dev.json`, and `test.json` files. Each message has a `tweet_id`, `tweet_text`, and `class_label`; the event is given by its directory name. No API key is needed.
@@ -30,7 +32,7 @@ python3 scripts/prepare_data.py
 python3 scripts/build_annotation_pool.py
 ```
 
-This creates `data/processed/corpus.csv` with `message_id,event_id,text,gold_label,split` and relevance worksheets under `data/annotation/by_annotator/`. The corpus has 76,478 cleaned messages from 19 events. See [the data contract](docs/DATA_PIPELINE.md), [data audit](reports/data_stats.md), and [annotation rubric](evaluation/ANNOTATION_GUIDELINES.md). [Provisional qrels for the initial lexical seed pool](evaluation/qrels_seed_provisional.csv) cover 150 candidates; the task A owner reviewed and approved these judgments. They can be used for integration checks. Add B/D run candidates and resolve their relevance before reporting final retrieval metrics.
+This creates `data/processed/corpus.csv` with `message_id,event_id,text,gold_label,split` and relevance worksheets under `data/annotation/by_annotator/`. The corpus has 76,478 cleaned messages from 19 events. See [the data contract](docs/DATA_PIPELINE.md), [data audit](reports/data_stats.md), and [annotation rubric](evaluation/ANNOTATION_GUIDELINES.md). The current three-method Top-10 comparison has [318 judged query–message pairs](evaluation/qrels_top10.csv) and a [handoff for metric calculation](evaluation/TOP10_HANDOFF.md).
 
 ## Baseline retrieval
 
@@ -42,7 +44,7 @@ The FastAPI service joins retrieval hits with the predicted categories by messag
 
 ## Project status
 
-The corpus pipeline, baseline retrieval, classifier, and category-aware API are available. Expanded relevance judgments and the web interface are in progress.
+The corpus pipeline, baseline retrieval, classifier, category-aware API, and Top-10 relevance set are available. Retrieval metric calculation and the web interface are in progress.
 
 ## Team
 

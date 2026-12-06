@@ -1,0 +1,6 @@
+{
+  "method": "bm25",
+  "mode": "boost",
+  "top_k": 10,
+  "boost_factor": 1.5
+}

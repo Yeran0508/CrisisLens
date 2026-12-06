@@ -32,8 +32,8 @@ Each UTF-8 CSV run file must have `query_id,message_id,rank,score` columns. `que
 
 The five personal CSV files and `qrels.csv` are under ignored `data/annotation/` because they contain tweet text. Share them with teammates using an agreed private channel. `evaluation/queries.csv` and this rubric are tracked in Git.
 
-## Initial seed pool status
+## Current Top-10 set
 
-The initial 150-candidate lexical seed pool has [provisional qrels](qrels_seed_provisional.csv). The task A owner reviewed and approved the judgments, including three corrections for Q13, Q14, and Q15. Local `data/annotation/review_decisions.csv` records the approved grades. These labels cover the seed pool only.
+The initial 150-candidate lexical seed pool has [seed qrels](qrels_seed_provisional.csv), including the Q13, Q14, and Q15 corrections. The expanded [Top-10 qrels](qrels_top10.csv) add candidates from B's BM25 and TF-IDF runs and D's category boost run. The expanded file covers every Top-10 result for the fixed 15-query comparison. See [TOP10_HANDOFF.md](TOP10_HANDOFF.md) for the run files and metric definition.
 
-When B and D supply actual ranked runs, rebuild the pool with their run CSVs and judge every **new** top-K candidate. Preserve the existing seed judgments by message ID, and merge the new judgments before using Precision@K or nDCG@K as final results.
+If K or the compared method changes, judge any newly retrieved candidates before recalculating Precision@K or nDCG@K.
