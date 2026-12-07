@@ -1,0 +1,91 @@
+{
+  "k": 10,
+  "queries": 15,
+  "judged_pairs": 318,
+  "relevant_grades_for_precision": [
+    1,
+    2
+  ],
+  "gain": "2^relevance - 1",
+  "discount": "log2(rank + 1)",
+  "ideal_dcg": "all judged candidates for the query",
+  "methods": {
+    "bm25": {
+      "label": "BM25",
+      "precision_at_10": 0.8933333333333333,
+      "ndcg_at_10": 0.6672646955687532
+    },
+    "tfidf": {
+      "label": "TF-IDF cosine",
+      "precision_at_10": 0.8666666666666667,
+      "ndcg_at_10": 0.5921570109370798
+    },
+    "category_boost": {
+      "label": "Category-aware BM25 (boost)",
+      "precision_at_10": 0.8733333333333333,
+      "ndcg_at_10": 0.6765870382163872
+    }
+  },
+  "comparisons": [
+    {
+      "a": "category_boost",
+      "b": "bm25",
+      "metric": "precision_at_10",
+      "mean_difference": -0.020000000000000018,
+      "wins": 2,
+      "ties": 9,
+      "losses": 4,
+      "randomization_p": 0.53125
+    },
+    {
+      "a": "category_boost",
+      "b": "bm25",
+      "metric": "ndcg_at_10",
+      "mean_difference": 0.009322342647633985,
+      "wins": 6,
+      "ties": 2,
+      "losses": 7,
+      "randomization_p": 0.7265625
+    },
+    {
+      "a": "category_boost",
+      "b": "tfidf",
+      "metric": "precision_at_10",
+      "mean_difference": 0.006666666666666599,
+      "wins": 5,
+      "ties": 6,
+      "losses": 4,
+      "randomization_p": 1.0
+    },
+    {
+      "a": "category_boost",
+      "b": "tfidf",
+      "metric": "ndcg_at_10",
+      "mean_difference": 0.08443002727930737,
+      "wins": 10,
+      "ties": 1,
+      "losses": 4,
+      "randomization_p": 0.0411376953125
+    },
+    {
+      "a": "bm25",
+      "b": "tfidf",
+      "metric": "precision_at_10",
+      "mean_difference": 0.026666666666666616,
+      "wins": 4,
+      "ties": 9,
+      "losses": 2,
+      "randomization_p": 0.40625
+    },
+    {
+      "a": "bm25",
+      "b": "tfidf",
+      "metric": "ndcg_at_10",
+      "mean_difference": 0.07510768463167339,
+      "wins": 10,
+      "ties": 1,
+      "losses": 4,
+      "randomization_p": 0.0284423828125
+    }
+  ]
+}
