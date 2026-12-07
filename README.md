@@ -16,7 +16,7 @@ CrisisLens is a CS 410 course project for exploring historical disaster messages
 
 The classifier will be evaluated on held-out labeled messages using macro-F1 and per-class recall. Retrieval will be evaluated using a small query set with relevance judgments, comparing BM25, TF-IDF cosine similarity, and category-aware ranking using Precision@K and nDCG@K.
 
-The fixed Top-10 retrieval runs and complete relevance labels are described in [the evaluation handoff](evaluation/TOP10_HANDOFF.md). B can use those files to compute the three-method comparison.
+The fixed Top-10 retrieval runs and complete relevance labels are described in [the evaluation handoff](evaluation/TOP10_HANDOFF.md). On 15 queries, BM25 had the highest Precision@10 (0.893) and category-aware BM25 the highest nDCG@10 (0.677); TF-IDF was lowest on both. See [the retrieval report](reports/retrieval/REPORT.md); `python3 scripts/evaluate_retrieval.py` reproduces it.
 
 ## Data
 
@@ -44,7 +44,7 @@ The FastAPI service joins retrieval hits with the predicted categories by messag
 
 ## Project status
 
-The corpus pipeline, baseline retrieval, classifier, category-aware API, search web interface, and Top-10 relevance set are available. Final retrieval metrics and the recorded demonstration are still in progress.
+The corpus pipeline, baseline retrieval, classifier, category-aware API, search web interface, Top-10 relevance set, and retrieval metrics are available. The recorded demonstration is still in progress.
 
 ## Web interface
 

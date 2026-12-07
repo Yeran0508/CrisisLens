@@ -39,8 +39,12 @@ Both methods use the same tokenizer. It lowercases the text, removes URLs, keeps
 
 `N` and `df` are counted within the event. Only messages with a positive score are returned. Ties are broken by `message_id` so reruns produce the same output.
 
+## Evaluation
+
+`python3 scripts/evaluate_retrieval.py` scores the BM25, TF-IDF and category-boost runs against `evaluation/qrels_top10.csv` and writes `reports/retrieval/metrics.json` and `per_query.csv`. It stops if any Top-10 result is unjudged. Results and the metric definitions are in [the retrieval report](../reports/retrieval/REPORT.md).
+
 ## Tests
 
 ```bash
-python3 -m unittest tests.test_retrieval tests.test_data_pipeline
+python3 -m unittest tests.test_retrieval tests.test_data_pipeline tests.test_evaluate_retrieval
 ```
