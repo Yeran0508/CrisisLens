@@ -76,4 +76,4 @@ To see the no-match state, use **All categories** and search for `zzzzqxvnonexis
 | The frontend opens but cannot reach a backend on a different address | Set `API_BASE_URL` in `frontend/config.js` to the actual API address, then reload the page. |
 | Port 5500 is occupied | Use another available frontend port in the `http.server` command and open that address. If the API port changes, also update `frontend/config.js`. |
 
-Use **How to use** in the header for a short reminder. For implementation details see [FRONTEND.md](FRONTEND.md); for the video walkthrough see [DEMO_SCRIPT.md](DEMO_SCRIPT.md). The video itself is pending recording and upload.
+Use **How to use** in the header for a short reminder. For implementation details see [FRONTEND.md](FRONTEND.md). The tutorial video link will be added to the [README](../README.md#web-interface) after recording and upload.

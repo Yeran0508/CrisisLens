@@ -51,8 +51,7 @@ The corpus pipeline, baseline retrieval, classifier, category-aware API, search 
 The lightweight interface in `frontend/` supports event search, BM25 and TF-IDF, predicted-category filtering and boosting, and ranked message details. See [frontend startup and usage](docs/FRONTEND.md) to run it with the real API. No frontend build or package installation is required.
 
 - [User guide](docs/USER_GUIDE.md): start the software, search, interpret results and resolve common problems.
-- [Demonstration script](docs/DEMO_SCRIPT.md): a reproducible walkthrough with English narration and operator notes.
-- [Recording checklist and material inventory](docs/RECORDING_CHECKLIST.md): preparation checks and the remaining recording, upload and access checks.
+- [Frontend implementation](docs/FRONTEND.md): startup instructions, API mapping and integration verification.
 
 The demonstration video has not been recorded or uploaded yet. Its Illinois Media Space link will be added after recording and access verification.
 
@@ -68,4 +67,4 @@ Names and netIDs follow the [submitted project roster](https://textdata.org/subm
 | D — Backend | Ruixuan Zhang | `rz44` | FastAPI integration, category filtering and boosting |
 | E — Frontend | Wei Liu | `weil15` | Search interface, API integration checks, user documentation and video tutorial preparation |
 
-Peiyang Tian is the project coordinator. Wei Liu will present the video tutorial on behalf of the team; recording and delivery are still pending. The contribution slide and solo speaking notes are maintained outside this repository.
+Peiyang Tian is the project coordinator.

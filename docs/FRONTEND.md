@@ -2,7 +2,7 @@
 
 The buildless HTML, CSS and JavaScript interface in `frontend/` connects to D's real FastAPI service. It loads events and categories from the API and displays the returned messages in their original response order. No Node.js installation or build is needed to run the page.
 
-This page covers implementation and integration. For an end-user walkthrough, see the [user guide](USER_GUIDE.md); for recording, use the [demo script](DEMO_SCRIPT.md) and [checklist](RECORDING_CHECKLIST.md).
+This page covers implementation and integration. For an end-user walkthrough, see the [user guide](USER_GUIDE.md).
 
 ## Start locally
 
@@ -54,7 +54,7 @@ The page must be served over HTTP because it uses JavaScript modules. `frontend/
 4. Expand **Scores and message ID** to inspect the original retrieval score, ranking score, baseline rank and stable message ID. Under Boost, changed ranks are also shown beside the category.
 5. The count is the number returned by this request, not the total number of matching messages. The API does not expose pagination or a total-hit count.
 
-The header's **How to use** button explains these controls. The initial **Try a wildfire search** action uses the actual `california_wildfires_2018` event and `death toll and injuries` query from D's examples. Selecting `injured_or_dead_people` lets you inspect filter and boost behavior for the same query. Verify current ranks before recording a demonstration.
+The header's **How to use** button explains these controls. The initial **Try a wildfire search** action uses the actual `california_wildfires_2018` event and `death toll and injuries` query from D's examples. Selecting `injured_or_dead_people` lets you inspect filter and boost behavior for the same query.
 
 ## API mapping and state
 
