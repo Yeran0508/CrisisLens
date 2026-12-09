@@ -6,15 +6,15 @@ This page covers implementation and integration. For an end-user walkthrough, se
 
 ## Start locally
 
-Use Python 3.12 and run commands from the repository root. The current integration branch is based on `d-api`, which includes the retrieval code and category predictions. See [the API guide](API.md) for backend details. While E is under review, a new checkout can be obtained with:
+Use Python 3.12 and run commands from the repository root. The `main` branch includes the web interface, API, retrieval code, category predictions and completed retrieval evaluation. See [the API guide](API.md) for backend details. Obtain a new checkout with:
 
 ```powershell
-git clone --branch e-frontend https://github.com/Yeran0508/CrisisLens.git
+git clone https://github.com/Yeran0508/CrisisLens.git
 cd CrisisLens
 python --version
 ```
 
-An existing checkout must contain `frontend/` as well as the integrated D API. Once E has been merged into the default branch, an ordinary clone will include the interface.
+For an existing checkout, preserve any uncommitted work before switching to `main` and updating it with `git pull --ff-only`. E's interface was merged in PR #4 and the retrieval evaluation in PR #5. An ordinary clone now includes both.
 
 Create and install into a virtual environment, once:
 
@@ -87,4 +87,4 @@ The local backend used the unmodified `d-api` implementation at `712e33d`, Pytho
 - Stopping the API produced a connection error, retained and labeled the previous successful results, and disabled search on a fresh page load. Recovery was checked after restarting the same backend.
 - Desktop and narrow layouts were inspected with no horizontal document overflow. On narrow screens, a successful search scrolls to the results unless the user has already changed the settings.
 
-These checks verify the interface and its integration. They do not replace the team's final relevance judgments or retrieval evaluation.
+These checks verify the interface and its integration. Retrieval quality is measured separately in the completed [Top-10 evaluation](../reports/retrieval/REPORT.md). That comparison covers BM25, TF-IDF and BM25 category boost on 15 queries with 318 judged query–message pairs. It does not evaluate Filter or result limits of 20 or 50.

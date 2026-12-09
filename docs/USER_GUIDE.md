@@ -4,7 +4,7 @@ CrisisLens searches historical disaster messages from HumAID. Select an event an
 
 ## Start the application
 
-You need Python 3.12, a browser with JavaScript enabled, and a checkout that contains the integrated API and `frontend/`. No frontend package installation is needed. The [setup commands](FRONTEND.md#start-locally) cover obtaining the E branch, creating a virtual environment, installing API dependencies, and downloading/preparing the corpus. Internet access is needed for those initial downloads.
+You need Python 3.12, a browser with JavaScript enabled, and an up-to-date `main` checkout. No frontend package installation is needed. The [setup commands](FRONTEND.md#start-locally) cover cloning the repository, creating a virtual environment, installing API dependencies, and downloading/preparing the corpus. Internet access is needed for those initial downloads.
 
 After setup, run these commands from the repository root in two separate terminals. On Windows:
 
@@ -41,12 +41,14 @@ On a fresh page, **Try a wildfire search** runs these same settings. Changing th
 | Method | Keep the event and keywords fixed, select BM25 or TF-IDF, and search again. | Both retrieve keyword matches, with potentially different rankings. Their scores use different scales. |
 | All categories | Select this option to return to the baseline search. | Category mode is disabled; no category restriction or boost is sent. |
 | Filter · keep this category | Select a predicted category, choose Filter, and search again. | Only messages predicted in that category remain, preserving their baseline order. |
-| Boost · prioritize this category | Select a predicted category, choose Boost, and search again. | D multiplies that category's ranking scores by 1.5 and reorders all matching messages before applying the result limit. Other categories can remain. |
+| Boost · prioritize this category | Select a predicted category, choose Boost, and search again. | The API multiplies that category's ranking scores by 1.5 and reorders all matching messages before applying the result limit. Other categories can remain. |
 | Result limit | Choose 10, 20 or 50 and search again. | At most that many messages are shown; fewer can be returned. |
 
 For the first-search example, choose **Injured or dead people** and compare Filter with Boost. Under BM25 Boost, message `tw_1070377277630922752` moves from baseline rank 3 to final rank 1 in the verified corpus snapshot. This illustrates how the rule changes order; it is not evidence that overall relevance improved.
 
 The selected category is predicted for each message in advance. It is not a live classifier confidence threshold. Filtering may hide a relevant message if its category was predicted incorrectly.
+
+The completed [retrieval evaluation](../reports/retrieval/REPORT.md) compares BM25, TF-IDF and BM25 category boost at Top-10 on 15 fixed queries. BM25 had the highest Precision@10, while Boost had the highest nDCG@10. The BM25-versus-Boost differences were not statistically significant, so a higher boosted rank should not be treated as proof of better relevance. Filter and result limits of 20 or 50 remain available in the interface but are outside that evaluation's scope.
 
 ## Read a result
 
@@ -70,7 +72,7 @@ To see the no-match state, use **All categories** and search for `zzzzqxvnonexis
 | `We could not finish that search` | Check the API terminal and click **Try again** after recovery. Any previous successful results remain explicitly labeled. |
 | A request times out | Check whether the API is responding, then retry. The frontend waits up to 20 seconds per request. |
 | Backend reports missing corpus | Run the download and preparation commands in [setup](FRONTEND.md#start-locally). |
-| Backend reports missing category predictions or mismatched IDs | Use the integrated branch and its matching corpus/prediction files; follow [the API guide](API.md). |
+| Backend reports missing category predictions or mismatched IDs | Use an up-to-date `main` checkout and its matching corpus/prediction files; follow [the API guide](API.md). |
 | The frontend opens but cannot reach a backend on a different address | Set `API_BASE_URL` in `frontend/config.js` to the actual API address, then reload the page. |
 | Port 5500 is occupied | Use another available frontend port in the `http.server` command and open that address. If the API port changes, also update `frontend/config.js`. |
 
