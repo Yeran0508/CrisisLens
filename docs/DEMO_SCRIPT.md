@@ -119,7 +119,7 @@ Source links for narration: [A: data](DATA_PIPELINE.md), [data counts](../report
 
 ## End frame — team contributions (7:15–8:15)
 
-**操作：** 展示团队贡献页，并由讲解者说明每位成员实际完成的模块。检索部分应包含检索实现、评测脚本和三种方法的对比报告。核实姓名后使用，不要编造个人工时或贡献百分比。口头指出 README 和 User guide，录制后再按清单完成回看、剪辑、上传与链接权限核验。
+**操作：** 展示团队贡献页，并由讲解者说明每位成员实际完成的模块。姓名、netID 和分工统一使用 [README 的团队表](../README.md#team)：A — Yeran Zeng（yeranz2），B — Peiyang Tian（tian32），C — Wenjie Che（wenjiec4），D — Ruixuan Zhang（rz44），E — Wei Liu（weil15）。检索部分应包含检索实现、评测脚本和三种方法的对比报告。不要编造个人工时或贡献百分比。口头指出 README 和 User guide，录制后再按清单完成回看、剪辑、上传与链接权限核验。
 
 **Narration:**
 

@@ -14,7 +14,7 @@ Preparation updated: December 9, 2026. The web interface, API integration and re
 | B's source material | [RETRIEVAL.md](RETRIEVAL.md), [retrieval report](../reports/retrieval/REPORT.md), [metrics](../reports/retrieval/metrics.json) | Complete Top-10 comparison of BM25, TF-IDF and category boost over 15 queries and 318 judged pairs. |
 | C's source material | [CLASSIFICATION.md](CLASSIFICATION.md), [evaluation report](../reports/classification/REPORT.md) | Available; use held-out results with their stated scope. |
 | D's source material | [API.md](API.md) | Available; endpoints, ID join, filtering and the 1.5 boost rule. |
-| Team contribution slide and solo speaking notes | Prepared separately, outside this repository | One presenter may cover all modules. Verify member names and completed outputs, including the retrieval evaluation. The contribution slide must appear in the recording. |
+| Team contribution slide and solo speaking notes | Prepared separately, outside this repository | Use the names, netIDs and module assignments in the [team table](../README.md#team). One presenter may cover all modules. The contribution slide must appear in the recording. |
 | Raw screen/audio recordings | Not created | Create only when recording starts; keep raw media outside the source checkout. |
 | Edited tutorial video | Not created | Pending recording, editing and review. |
 | Illinois Media Space URL | Pending recording and upload | Add the real URL to README and this checklist after verifying access. |
@@ -42,7 +42,7 @@ The instructor clarification in Campuswire #401, “Project Final Code Tutorial,
 - [ ] Show startup commands clearly; downloads and environment installation can be explained without recording the entire wait.
 - [ ] Choose a readable browser/window size, test microphone volume, and check that the recording captures the intended window and sound. Choose duration from course instructions if a specific limit is supplied; the script's timing is only a suggestion.
 - [ ] Close unrelated windows or notifications and avoid displaying credentials or private account information.
-- [ ] Confirm contribution names, pronunciation and completed outputs. Include B's retrieval evaluation and report; use the same verified figures in the slides and narration.
+- [ ] Match contribution names and netIDs to the [team table](../README.md#team), rehearse their pronunciation and describe completed outputs. Include B's retrieval evaluation and report; use the same verified figures in the slides and narration.
 - [ ] Use BM25 P@10 / nDCG@10 = 0.893 / 0.667, TF-IDF = 0.867 / 0.592, and BM25 Boost = 0.873 / 0.677. Explain that Boost versus BM25 is not statistically significant on either metric.
 - [ ] Start from a fresh page, with **California Wildfires 2018**, **BM25**, **All categories**, and **10** results ready for the walkthrough.
 

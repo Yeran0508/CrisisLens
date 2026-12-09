@@ -58,10 +58,14 @@ The demonstration video has not been recorded or uploaded yet. Its Illinois Medi
 
 ## Team
 
-- Peiyang Tian (`tian32`) — project coordinator
-- Wei Liu (`weil15`)
-- Ruixuan Zhang (`rz44`)
-- Wenjie Che (`wenjiec4`)
-- Yeran Zeng (`yeranz2`)
+Names and netIDs follow the [submitted project roster](https://textdata.org/submissions/6aacaf02a8567d79c2f656ca). The development responsibilities are:
 
-Team members will claim one of five A–E work packages. Local task assignments are kept outside version control.
+| Module | Member | netID | Responsibility |
+| --- | --- | --- | --- |
+| A — Data | Yeran Zeng | `yeranz2` | Corpus preparation, evaluation queries and relevance judgments |
+| B — Retrieval | Peiyang Tian | `tian32` | BM25 and TF-IDF retrieval, evaluation code and comparison report |
+| C — Classification | Wenjie Che | `wenjiec4` | Classifier training, model, predictions and classification report |
+| D — Backend | Ruixuan Zhang | `rz44` | FastAPI integration, category filtering and boosting |
+| E — Frontend | Wei Liu | `weil15` | Search interface, API integration checks, user documentation and video tutorial preparation |
+
+Peiyang Tian is the project coordinator. Wei Liu will present the video tutorial on behalf of the team; recording and delivery are still pending. The contribution slide and solo speaking notes are maintained outside this repository.
