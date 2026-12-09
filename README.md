@@ -14,9 +14,9 @@ CrisisLens is a CS 410 course project for exploring historical disaster messages
 
 ## Evaluation
 
-The classifier will be evaluated on held-out labeled messages using macro-F1 and per-class recall. Retrieval will be evaluated using a small query set with relevance judgments, comparing BM25, TF-IDF cosine similarity, and category-aware ranking using Precision@K and nDCG@K.
+The [classification report](reports/classification/REPORT.md) gives held-out macro-F1 and per-class recall; macro-F1 is 0.7255 on 15,159 test messages. The completed retrieval evaluation compares BM25, TF-IDF cosine similarity, and category-aware BM25 boosting using Precision@10 and nDCG@10.
 
-The fixed Top-10 retrieval runs and complete relevance labels are described in [the evaluation handoff](evaluation/TOP10_HANDOFF.md). On 15 queries, BM25 had the highest Precision@10 (0.893) and category-aware BM25 the highest nDCG@10 (0.677); TF-IDF was lowest on both. See [the retrieval report](reports/retrieval/REPORT.md); `python3 scripts/evaluate_retrieval.py` reproduces it.
+The fixed Top-10 retrieval runs and complete relevance labels are described in [the evaluation handoff](evaluation/TOP10_HANDOFF.md). On 15 queries, BM25 had the highest Precision@10 (0.893) and category-aware BM25 the highest nDCG@10 (0.677); TF-IDF was lowest on both. The differences between BM25 and category-aware BM25 were not statistically significant on either metric. See [the retrieval report](reports/retrieval/REPORT.md); `python3 scripts/evaluate_retrieval.py` reproduces it. These results cover the fixed Top-10 runs, not category filtering or other result limits.
 
 ## Data
 
@@ -58,10 +58,14 @@ The demonstration video has not been recorded or uploaded yet. Its Illinois Medi
 
 ## Team
 
-- Peiyang Tian (`tian32`) — project coordinator
-- Wei Liu (`weil15`)
-- Ruixuan Zhang (`rz44`)
-- Wenjie Che (`wenjiec4`)
-- Yeran Zeng (`yeranz2`)
+Names and netIDs follow the [submitted project roster](https://textdata.org/submissions/6aacaf02a8567d79c2f656ca). The development responsibilities are:
 
-Team members will claim one of five A–E work packages. Local task assignments are kept outside version control.
+| Module | Member | netID | Responsibility |
+| --- | --- | --- | --- |
+| A — Data | Yeran Zeng | `yeranz2` | Corpus preparation, evaluation queries and relevance judgments |
+| B — Retrieval | Peiyang Tian | `tian32` | BM25 and TF-IDF retrieval, evaluation code and comparison report |
+| C — Classification | Wenjie Che | `wenjiec4` | Classifier training, model, predictions and classification report |
+| D — Backend | Ruixuan Zhang | `rz44` | FastAPI integration, category filtering and boosting |
+| E — Frontend | Wei Liu | `weil15` | Search interface, API integration checks, user documentation and video tutorial preparation |
+
+Peiyang Tian is the project coordinator. Wei Liu will present the video tutorial on behalf of the team; recording and delivery are still pending. The contribution slide and solo speaking notes are maintained outside this repository.
