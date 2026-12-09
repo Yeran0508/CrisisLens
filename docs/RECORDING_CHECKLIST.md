@@ -40,7 +40,7 @@ The instructor clarification in Campuswire #401, “Project Final Code Tutorial,
 - [ ] Start both services using the user guide, or reuse the already running instances. Confirm the page loads search options.
 - [ ] Rehearse [the script](DEMO_SCRIPT.md) once on the exact checkout being recorded. If code or data changed, update the expected IDs, scores and narration to the observed behavior.
 - [ ] Show startup commands clearly; downloads and environment installation can be explained without recording the entire wait.
-- [ ] Choose a readable browser/window size, test microphone volume, and check that the recording captures the intended window and sound. Choose duration from course instructions if a specific limit is supplied; the script's timing is only a suggestion.
+- [ ] Choose a readable browser/window size, test microphone volume, and check that the recording captures the intended window and sound.
 - [ ] Close unrelated windows or notifications and avoid displaying credentials or private account information.
 - [ ] Match contribution names and netIDs to the [team table](../README.md#team), rehearse their pronunciation and describe completed outputs. Include B's retrieval evaluation and report; use the same verified figures in the slides and narration.
 - [ ] Use BM25 P@10 / nDCG@10 = 0.893 / 0.667, TF-IDF = 0.867 / 0.592, and BM25 Boost = 0.873 / 0.677. Explain that Boost versus BM25 is not statistically significant on either metric.

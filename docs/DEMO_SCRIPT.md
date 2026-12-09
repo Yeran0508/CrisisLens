@@ -1,12 +1,12 @@
 # CrisisLens demonstration script
 
-Status: the search walkthrough was rehearsed in the live browser on December 6, 2026. Evaluation references and narration were updated on December 9 after PR #5 merged; recording and upload are pending. This is a suggested **7–9 minute** walkthrough, not a course-mandated duration. English narration is paired with Chinese operator notes. Adjust timing when rehearsing the spoken narration without omitting startup, baseline search, category modes, the no-result case or team contributions.
+Status: the search walkthrough was rehearsed in the live browser on December 6, 2026. Evaluation references and narration were updated on December 9 after PR #5 merged; recording and upload are pending. English narration is paired with Chinese operator notes. The walkthrough covers startup, baseline search, category modes, the no-result case and team contributions.
 
 One presenter may speak for the team. Include a slide showing each member's development contribution in the recording, as required by the instructor clarification in Campuswire #401, “Project Final Code Tutorial.” The separately prepared solo presentation and speaking notes are kept outside this repository.
 
 Use the [recording checklist](RECORDING_CHECKLIST.md) before recording. The expected outputs below were checked on December 6, 2026 with D's `712e33d` API, 76,478 corpus messages and the branch's category predictions. Recheck the example if the corpus, model, retrieval parameters or API changes.
 
-## Scene 1 — purpose and startup (0:00–1:15)
+## Scene 1 — purpose and startup
 
 **操作：** 展示 README 和用户指南。简要指出一次性安装命令与数据准备步骤，不必录完整下载过程。展示两个终端的启动命令，等待 API 启动完成，再打开 `http://127.0.0.1:5500/`。如果服务已在运行，展示已运行的命令即可，勿重复启动占用端口。页面应显示 `19 events · 10 categories`。
 
@@ -25,7 +25,7 @@ Commands to show, from the repository root:
 
 Run these in **separate** terminals. Show only the relevant terminal content and the project window.
 
-## Scene 2 — baseline search and method comparison (1:15–2:25)
+## Scene 2 — baseline search and method comparison
 
 **操作：** 选择下表设置后点击 **Search messages**。展开第一条结果的 **Scores and message ID**。随后只将 Method 改为 TF-IDF，再搜索；最后切回 BM25 并搜索，为下一段保持一致的基线。
 
@@ -45,7 +45,7 @@ Run these in **separate** terminals. Show only the relevant terminal content and
 
 **核对：** 两次基线均显示 10 条。当前快照中两种方法的第一条都是 `tw_1064643660346613762`；不应声称更换方法必然改变第一条。对照后续消息的 ID 或顺序说明比较方式即可，不把词法匹配等同于人工相关性判断。
 
-## Scene 3 — filter by predicted category (2:25–3:10)
+## Scene 3 — filter by predicted category
 
 **操作：** 保持事件、关键词、BM25 和 Top 10。选择 **Injured or dead people**，Category mode 选择 **Filter · keep this category**，然后搜索。展示前几条的类别标签。
 
@@ -55,7 +55,7 @@ Run these in **separate** terminals. Show only the relevant terminal content and
 
 **核对：** 所有返回卡片都应标记 `Predicted · Injured or dead people`。当前示例有 10 条，第一条 ID 是 `tw_1070377277630922752`，基线排名为 3。
 
-## Scene 4 — boost and explain the ranking (3:10–4:10)
+## Scene 4 — boost and explain the ranking
 
 **操作：** 将 Category mode 改为 **Boost · prioritize this category** 并搜索。展示摘要中的 `Category score × 1.5`、首条的 `Baseline #3 → #1`，展开其详情。指出仍然保留其他类别的消息。
 
@@ -79,7 +79,7 @@ The displayed scores use six significant digits. Full API values are recorded in
 
 This query is Q03 in the completed evaluation. Its nDCG@10 is 0.422 for BM25 and 0.356 for Boost. Keep this as a demonstration of the ranking mechanism; do not present it as an improvement example.
 
-## Scene 5 — no results and recovery (4:10–4:55)
+## Scene 5 — no results and recovery
 
 **操作：** 先切回 **All categories**，输入 `zzzzqxvnonexistentword98765` 并搜索，展示 **No matching messages**。恢复 `death toll and injuries`，再搜索。可短暂打开 **How to use**，然后关闭。
 
@@ -89,7 +89,7 @@ This query is Q03 in the completed evaluation. Its nDCG@10 is 0.422 for BM25 and
 
 **核对：** 无结果时显示 `0 messages shown`，没有连接错误提示；恢复后显示 10 条。连接失败与恢复已经单独验证，主视频无需专门中断服务。
 
-## Scene 6 — implementation and evidence (4:55–7:15)
+## Scene 6 — implementation and evidence
 
 **操作：** 展示 README 的模块文档入口、分类报告和检索评测报告。由同一位讲解者按下面顺序说明实现与结果，无需其他成员提供录音片段。讲清评测范围，再展示团队贡献页。
 
@@ -117,7 +117,7 @@ For Precision@10, grades 1 and 2 count as relevant and the denominator is 10. nD
 
 Source links for narration: [A: data](DATA_PIPELINE.md), [data counts](../reports/data_stats.md), [B: retrieval](RETRIEVAL.md), [retrieval report](../reports/retrieval/REPORT.md), [C: classifier](CLASSIFICATION.md), [classification report](../reports/classification/REPORT.md), [D: API](API.md), [E: frontend](FRONTEND.md).
 
-## End frame — team contributions (7:15–8:15)
+## End frame — team contributions
 
 **操作：** 展示团队贡献页，并由讲解者说明每位成员实际完成的模块。姓名、netID 和分工统一使用 [README 的团队表](../README.md#team)：A — Yeran Zeng（yeranz2），B — Peiyang Tian（tian32），C — Wenjie Che（wenjiec4），D — Ruixuan Zhang（rz44），E — Wei Liu（weil15）。检索部分应包含检索实现、评测脚本和三种方法的对比报告。不要编造个人工时或贡献百分比。口头指出 README 和 User guide，录制后再按清单完成回看、剪辑、上传与链接权限核验。
 
