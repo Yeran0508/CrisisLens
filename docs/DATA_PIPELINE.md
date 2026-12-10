@@ -13,7 +13,7 @@ python3 scripts/build_annotation_pool.py
 python3 scripts/merge_annotations.py
 ```
 
-The last command will report unresolved judgments until team members fill their annotation files. Raw and processed message files live under ignored `data/`. The generated audit, [data_stats.md](../reports/data_stats.md), is tracked.
+The last command will report unresolved judgments until team members fill their annotation files. Raw and processed message files live under ignored `data/`. The generated audit, [data_stats.md](../reports/data_stats.md), is tracked, so `prepare_data.py` rewrites it by default; add `--reports data/reports` to leave the tracked files unchanged.
 
 ## Cleaning and split policy
 
@@ -48,7 +48,7 @@ python3 scripts/build_annotation_pool.py \
   --run category=path/to/category.csv
 ```
 
-Each run file needs `query_id,message_id,rank,score`. Existing candidates and any saved annotations remain in the pool when it is rebuilt. The pool builder hides method names and gold labels from annotators. It assigns each candidate to two of the five teammates, yielding two independent judgments before disagreement resolution. Final `data/annotation/qrels.csv` is written only when every pooled candidate has a resolved relevance grade. B should use that file with `evaluation/queries.csv` for Precision@K and nDCG@K. Set `--per-run` to at least the largest evaluated K, and check all evaluated top-K messages appear in qrels.
+Each run file needs `query_id,message_id,rank,score`. Existing candidates and any saved annotations remain in the pool when it is rebuilt. The pool builder hides method names and gold labels from annotators. It assigns each candidate to two of the five teammates, yielding two independent judgments before disagreement resolution. `merge_annotations.py` writes the local `data/annotation/qrels.csv` only when every pooled candidate has a resolved relevance grade. The resolved Top-10 judgments are committed as `evaluation/qrels_top10.csv`, which B's evaluation uses with `evaluation/queries.csv` for Precision@K and nDCG@K. Set `--per-run` to at least the largest evaluated K, and check all evaluated top-K messages appear in qrels.
 
 The initial seed pool has [150 provisional qrels](../evaluation/qrels_seed_provisional.csv), including the Q13, Q14, and Q15 corrections. It has since been expanded with B's BM25 and TF-IDF runs and D's category boost run. The [Top-10 handoff](../evaluation/TOP10_HANDOFF.md) provides 318 judged query–message pairs and covers every Top-10 result in all three methods. Use that expanded qrels file for the fixed comparison. Expand the pool again if K or the compared methods change.
 

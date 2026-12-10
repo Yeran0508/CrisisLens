@@ -1,6 +1,6 @@
 # Recording checklist and material inventory
 
-Preparation updated: December 9, 2026. The web interface, API integration and retrieval evaluation are available on `main`. The browser rehearsal below took place on December 6; the narration now includes the completed evaluation. The [software tutorial](https://mediaspace.illinois.edu/media/t/1_nkplco8g) has since been published. This checklist preserves the original recording plan and final handoff items.
+Preparation updated: December 9, 2026. The web interface, API integration and retrieval evaluation are available on `main`. The browser rehearsal below took place on December 6; the narration now includes the completed evaluation. The [software tutorial](https://mediaspace.illinois.edu/media/t/1_nkplco8g) has since been published. This checklist preserves the original recording plan and final handoff items. The unchecked recording boxes below are kept as the original plan for reference.
 
 ## Available materials
 
@@ -60,7 +60,7 @@ The instructor clarification in Campuswire #401, “Project Final Code Tutorial,
 
 ## Upload and final handoff checks
 
-- [ ] Have the coordinator verify repository visibility and link access against the course requirements; the repository was private during this preparation.
+- [ ] Have the coordinator verify repository visibility and link access against the course requirements; the repository was private during preparation and is now public.
 - [ ] Have the coordinator include the repository and video links in the original TextData proposal with `#report`, as specified in the team's task notes.
 - [ ] Keep each member's contribution/time record based on actual work; this checklist does not attest to anyone's hours.
 

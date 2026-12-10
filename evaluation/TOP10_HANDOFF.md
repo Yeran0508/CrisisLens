@@ -8,7 +8,7 @@ This fixed comparison uses all 15 queries in [queries.csv](queries.csv), restric
 | TF-IDF cosine | [runs/tfidf.csv](runs/tfidf.csv) | Baseline, use ranks 1–10 |
 | Category-aware BM25 | [runs/category_boost.csv](runs/category_boost.csv) | D's `boost` mode; `category_hint` from each query; factor 1.5; Top-10 |
 
-The category run was exported using `python -m scripts.export_api_run --method bm25 --mode boost --top-k 10`. Its parameters are saved in [runs/category_boost.json](runs/category_boost.json).
+With the API running, the category run was exported using `python -m scripts.export_api_run --method bm25 --mode boost --top-k 10 --output evaluation/runs/category_boost.csv`. Its parameters are saved in [runs/category_boost.json](runs/category_boost.json).
 
 ## Relevance labels
 
