@@ -12,6 +12,26 @@ CrisisLens is a CS 410 course project for exploring historical disaster messages
 - **Category-aware search:** Filter or rerank retrieved messages using predicted categories.
 - **Interface:** Provide an event selector, search box, category controls, and ranked message list.
 
+## Quick start
+
+Use Python 3.12 and run commands from the repository root. The data, retrieval and evaluation scripts need only the standard library and `curl`; the API needs `api/requirements.txt`. On Windows, replace `.venv/bin/python` with `.\.venv\Scripts\python.exe`.
+
+```bash
+python3 -m venv .venv
+.venv/bin/python -m pip install -r api/requirements.txt
+.venv/bin/python scripts/download_humaid_events.py
+.venv/bin/python scripts/prepare_data.py --reports data/reports
+.venv/bin/python -m uvicorn api.main:app --host 127.0.0.1 --port 8000
+```
+
+In a second terminal, serve the interface and open http://127.0.0.1:5500/:
+
+```bash
+.venv/bin/python -m http.server 5500 --bind 127.0.0.1 --directory frontend
+```
+
+`python3 scripts/evaluate_retrieval.py` reproduces the retrieval metrics from committed files, and `python3 -m unittest discover -s tests` runs the Python tests. Retraining the classifier also needs `requirements-classification.txt`; see [the classification notes](docs/CLASSIFICATION.md).
+
 ## Evaluation
 
 The [classification report](reports/classification/REPORT.md) gives held-out macro-F1 and per-class recall; macro-F1 is 0.7255 on 15,159 test messages. The completed retrieval evaluation compares BM25, TF-IDF cosine similarity, and category-aware BM25 boosting using Precision@10 and nDCG@10.
@@ -32,7 +52,7 @@ python3 scripts/prepare_data.py
 python3 scripts/build_annotation_pool.py
 ```
 
-This creates `data/processed/corpus.csv` with `message_id,event_id,text,gold_label,split` and relevance worksheets under `data/annotation/by_annotator/`. The corpus has 76,478 cleaned messages from 19 events. See [the data contract](docs/DATA_PIPELINE.md), [data audit](reports/data_stats.md), and [annotation rubric](evaluation/ANNOTATION_GUIDELINES.md). The current three-method Top-10 comparison has [318 judged query–message pairs](evaluation/qrels_top10.csv) and a [handoff for metric calculation](evaluation/TOP10_HANDOFF.md).
+This creates `data/processed/corpus.csv` with `message_id,event_id,text,gold_label,split` and relevance worksheets under `data/annotation/by_annotator/`. `prepare_data.py` also rewrites the tracked audit files under `reports/`; add `--reports data/reports` to leave the checkout unchanged. The corpus has 76,478 cleaned messages from 19 events. See [the data contract](docs/DATA_PIPELINE.md), [data audit](reports/data_stats.md), and [annotation rubric](evaluation/ANNOTATION_GUIDELINES.md). The current three-method Top-10 comparison has [318 judged query–message pairs](evaluation/qrels_top10.csv) and a [handoff for metric calculation](evaluation/TOP10_HANDOFF.md).
 
 ## Baseline retrieval
 

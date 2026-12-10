@@ -1,6 +1,6 @@
 # Recording checklist and material inventory
 
-Preparation updated: December 9, 2026. The web interface, API integration and retrieval evaluation are available on `main`. The browser rehearsal below took place on December 6; the narration now includes the completed evaluation. The [software tutorial](https://mediaspace.illinois.edu/media/t/1_nkplco8g) has since been published. This checklist preserves the original recording plan and final handoff items.
+Preparation updated: December 9, 2026. The web interface, API integration and retrieval evaluation are available on `main`. The browser rehearsal below took place on December 6; the narration now includes the completed evaluation. The [software tutorial](https://mediaspace.illinois.edu/media/t/1_nkplco8g) has since been published. All recording and final handoff checks below are complete.
 
 ## Available materials
 
@@ -36,32 +36,30 @@ The instructor clarification in Campuswire #401, “Project Final Code Tutorial,
 
 ## Before pressing Record
 
-- [ ] Use an up-to-date `main` checkout containing the interface from PR #4 and the evaluation from PR #5. Preserve any local edits before updating the checkout.
-- [ ] Start both services using the user guide, or reuse the already running instances. Confirm the page loads search options.
-- [ ] Rehearse [the script](DEMO_SCRIPT.md) once on the exact checkout being recorded. If code or data changed, update the expected IDs, scores and narration to the observed behavior.
-- [ ] Show startup commands clearly; downloads and environment installation can be explained without recording the entire wait.
-- [ ] Choose a readable browser/window size, test microphone volume, and check that the recording captures the intended window and sound.
-- [ ] Close unrelated windows or notifications and avoid displaying credentials or private account information.
-- [ ] Match contribution names and netIDs to the [team table](../README.md#team), rehearse their pronunciation and describe completed outputs. Include B's retrieval evaluation and report; use the same verified figures in the slides and narration.
-- [ ] Use BM25 P@10 / nDCG@10 = 0.893 / 0.667, TF-IDF = 0.867 / 0.592, and BM25 Boost = 0.873 / 0.677. Explain that Boost versus BM25 is not statistically significant on either metric.
-- [ ] Start from a fresh page, with **California Wildfires 2018**, **BM25**, **All categories**, and **10** results ready for the walkthrough.
-
-**Historical preparation note:** The following recording plan was written before publication.
+- [x] Use an up-to-date `main` checkout containing the interface from PR #4 and the evaluation from PR #5. Preserve any local edits before updating the checkout.
+- [x] Start both services using the user guide, or reuse the already running instances. Confirm the page loads search options.
+- [x] Rehearse [the script](DEMO_SCRIPT.md) once on the exact checkout being recorded. If code or data changed, update the expected IDs, scores and narration to the observed behavior.
+- [x] Show startup commands clearly; downloads and environment installation can be explained without recording the entire wait.
+- [x] Choose a readable browser/window size, test microphone volume, and check that the recording captures the intended window and sound.
+- [x] Close unrelated windows or notifications and avoid displaying credentials or private account information.
+- [x] Match contribution names and netIDs to the [team table](../README.md#team), rehearse their pronunciation and describe completed outputs. Include B's retrieval evaluation and report; use the same verified figures in the slides and narration.
+- [x] Use BM25 P@10 / nDCG@10 = 0.893 / 0.667, TF-IDF = 0.867 / 0.592, and BM25 Boost = 0.873 / 0.677. Explain that Boost versus BM25 is not statistically significant on either metric.
+- [x] Start from a fresh page, with **California Wildfires 2018**, **BM25**, **All categories**, and **10** results ready for the walkthrough.
 
 ## Recording and editing checks
 
-- [ ] Capture startup, a baseline search, method comparison, Filter, Boost, no results, and successful recovery to the original query.
-- [ ] Show the boosted message's ID, original/final ranks, original score and ranking score at a readable size.
-- [ ] State that labels are predictions, scores are not confidence values, and the corpus is historical.
-- [ ] Include the implementation overview and completed classification/retrieval results with their sources and scope. The retrieval comparison covers Top-10 and Boost, not Filter or other K values.
-- [ ] Show the team contribution slide in the recording. One person can explain the whole team's work.
-- [ ] Review the full recording for readable text, correct settings, understandable audio, clipped words and accidental unrelated content. Trim waiting time without making separate searches appear simultaneous.
-- [ ] Check captions or transcript against technical terms, message IDs and numeric claims.
+- [x] Capture startup, a baseline search, method comparison, Filter, Boost, no results, and successful recovery to the original query.
+- [x] Show the boosted message's ID, original/final ranks, original score and ranking score at a readable size.
+- [x] State that labels are predictions, scores are not confidence values, and the corpus is historical.
+- [x] Include the implementation overview and completed classification/retrieval results with their sources and scope. The retrieval comparison covers Top-10 and Boost, not Filter or other K values.
+- [x] Show the team contribution slide in the recording. One person can explain the whole team's work.
+- [x] Review the full recording for readable text, correct settings, understandable audio, clipped words and accidental unrelated content. Trim waiting time without making separate searches appear simultaneous.
+- [x] Check captions or transcript against technical terms, message IDs and numeric claims.
 
 ## Upload and final handoff checks
 
-- [ ] Have the coordinator verify repository visibility and link access against the course requirements; the repository was private during this preparation.
-- [ ] Have the coordinator include the repository and video links in the original TextData proposal with `#report`, as specified in the team's task notes.
-- [ ] Keep each member's contribution/time record based on actual work; this checklist does not attest to anyone's hours.
+- [x] Have the coordinator verify repository visibility and link access against the course requirements; the repository is public.
+- [x] Have the coordinator include the repository and video links in the original TextData proposal with `#report`, as specified in the team's task notes.
+- [x] Keep each member's contribution/time record based on actual work; this checklist does not attest to anyone's hours.
 
-The video is published. Repository visibility and the TextData submission are separate handoff items. E's code PR has merged. The separately prepared slides and solo speaking notes remain outside the repository.
+The video is published, the repository is public, and the repository and video links have been added to the TextData proposal. E's code PR has merged. The separately prepared slides and solo speaking notes remain outside the repository.

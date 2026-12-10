@@ -10,7 +10,7 @@ Generate the corpus first (see [DATA_PIPELINE.md](DATA_PIPELINE.md)), then run f
 python3 scripts/retrieval.py
 ```
 
-This writes `evaluation/runs/bm25.csv`, `evaluation/runs/tfidf.csv` and `evaluation/runs/run_params.json` in under a second. Each run file has `query_id,event_id,method,rank,message_id,score` with up to 100 results per query (`--top-k`). The files contain IDs and scores only, no message text. To add them to the annotation pool:
+This writes `evaluation/runs/bm25.csv`, `evaluation/runs/tfidf.csv` and `evaluation/runs/run_params.json` in under a second. Each run file has `query_id,event_id,method,rank,message_id,score` with up to 100 results per query (`--top-k`). The files contain IDs and scores only, no message text. By default the command overwrites the committed run files used by the fixed Top-10 evaluation; with the current corpus it reproduces them exactly. Use `--output` to write elsewhere. To add them to the annotation pool:
 
 ```bash
 python3 scripts/build_annotation_pool.py --run bm25=evaluation/runs/bm25.csv --run tfidf=evaluation/runs/tfidf.csv
@@ -46,5 +46,5 @@ Both methods use the same tokenizer. It lowercases the text, removes URLs, keeps
 ## Tests
 
 ```bash
-python3 -m unittest tests.test_retrieval tests.test_data_pipeline tests.test_evaluate_retrieval
+python3 -m unittest discover -s tests
 ```

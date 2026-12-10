@@ -2,7 +2,7 @@
 
 ## Run locally
 
-Use Python 3.12. The API has been tested with Python 3.12.16. Run `python --version` to confirm that your terminal is using Python 3.12 before installing dependencies. Run the following commands from the repository root.
+Use Python 3.12. The API has been tested with Python 3.12.16. Run `python --version` to confirm that your terminal is using Python 3.12 before installing dependencies. Run the following commands from the repository root. They use PowerShell and `python`; on macOS/Linux use `python3`, or `.venv/bin/python` inside a virtual environment.
 
 ```powershell
 python -m pip install -r api/requirements.txt
