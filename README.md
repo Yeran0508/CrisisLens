@@ -44,7 +44,7 @@ The FastAPI service joins retrieval hits with the predicted categories by messag
 
 ## Project status
 
-The corpus pipeline, baseline retrieval, classifier, category-aware API, search web interface, Top-10 relevance set, and retrieval metrics are available. The recorded demonstration is still in progress.
+The corpus pipeline, baseline retrieval, classifier, category-aware API, search web interface, Top-10 relevance set, and retrieval metrics are available. The software tutorial is published on [Illinois Media Space](https://mediaspace.illinois.edu/media/t/1_nkplco8g).
 
 ## Web interface
 
@@ -52,9 +52,9 @@ The lightweight interface in `frontend/` supports event search, BM25 and TF-IDF,
 
 - [User guide](docs/USER_GUIDE.md): start the software, search, interpret results and resolve common problems.
 - [Demonstration script](docs/DEMO_SCRIPT.md): a reproducible walkthrough with English narration and operator notes.
-- [Recording checklist and material inventory](docs/RECORDING_CHECKLIST.md): preparation checks and the remaining recording, upload and access checks.
+- [Recording checklist and material inventory](docs/RECORDING_CHECKLIST.md): the recording preparation and final delivery checklist.
 
-The demonstration video has not been recorded or uploaded yet. Its Illinois Media Space link will be added after recording and access verification.
+The [CrisisLens software tutorial](https://mediaspace.illinois.edu/media/t/1_nkplco8g) is available on Illinois Media Space.
 
 ## Team
 
@@ -66,6 +66,6 @@ Names and netIDs follow the [submitted project roster](https://textdata.org/subm
 | B — Retrieval | Peiyang Tian | `tian32` | BM25 and TF-IDF retrieval, evaluation code and comparison report |
 | C — Classification | Wenjie Che | `wenjiec4` | Classifier training, model, predictions and classification report |
 | D — Backend | Ruixuan Zhang | `rz44` | FastAPI integration, category filtering and boosting |
-| E — Frontend | Wei Liu | `weil15` | Search interface, API integration checks, user documentation and video tutorial preparation |
+| E — Frontend | Wei Liu | `weil15` | Search interface, API integration checks, user documentation and video tutorial |
 
-Peiyang Tian is the project coordinator. Wei Liu will present the video tutorial on behalf of the team; recording and delivery are still pending. The contribution slide and solo speaking notes are maintained outside this repository.
+Peiyang Tian is the project coordinator. Wei Liu presents the published video tutorial on behalf of the team. The contribution slide and solo speaking notes are maintained outside this repository.

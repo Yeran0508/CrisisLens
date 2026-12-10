@@ -1,6 +1,6 @@
 # CrisisLens demonstration script
 
-Status: the search walkthrough was rehearsed in the live browser on December 6, 2026. Evaluation references and narration were updated on December 9 after PR #5 merged; recording and upload are pending. English narration is paired with Chinese operator notes. The walkthrough covers startup, baseline search, category modes, the no-result case and team contributions.
+Status: the search walkthrough was rehearsed in the live browser on December 6, 2026. Evaluation references and narration were updated on December 9 after PR #5 merged; the [software tutorial](https://mediaspace.illinois.edu/media/t/1_nkplco8g) has since been published. English narration is paired with Chinese operator notes. The walkthrough covers startup, baseline search, category modes, the no-result case and team contributions.
 
 One presenter may speak for the team. Include a slide showing each member's development contribution in the recording, as required by the instructor clarification in Campuswire #401, “Project Final Code Tutorial.” The separately prepared solo presentation and speaking notes are kept outside this repository.
 
@@ -125,4 +125,4 @@ Source links for narration: [A: data](DATA_PIPELINE.md), [data counts](../report
 
 > To try CrisisLens, follow the setup and user guide linked from the README. They explain how to start both services, run a search, compare methods, and inspect category-aware results.
 
-Use the verified retrieval figures above. Add a video URL only after recording, upload and viewer-access verification are complete.
+Use the verified retrieval figures above. The published video is available at [Illinois Media Space](https://mediaspace.illinois.edu/media/t/1_nkplco8g).

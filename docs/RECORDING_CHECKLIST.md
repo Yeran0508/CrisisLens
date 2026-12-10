@@ -1,6 +1,6 @@
 # Recording checklist and material inventory
 
-Preparation updated: December 9, 2026. The web interface, API integration and retrieval evaluation are available on `main`. The browser rehearsal below took place on December 6; the narration now includes the completed evaluation. **No video has been recorded or uploaded.** E's final video delivery remains open until the recording, upload and access checks below are complete.
+Preparation updated: December 9, 2026. The web interface, API integration and retrieval evaluation are available on `main`. The browser rehearsal below took place on December 6; the narration now includes the completed evaluation. The [software tutorial](https://mediaspace.illinois.edu/media/t/1_nkplco8g) has since been published. This checklist preserves the original recording plan and final handoff items.
 
 ## Available materials
 
@@ -15,9 +15,9 @@ Preparation updated: December 9, 2026. The web interface, API integration and re
 | C's source material | [CLASSIFICATION.md](CLASSIFICATION.md), [evaluation report](../reports/classification/REPORT.md) | Available; use held-out results with their stated scope. |
 | D's source material | [API.md](API.md) | Available; endpoints, ID join, filtering and the 1.5 boost rule. |
 | Team contribution slide and solo speaking notes | Prepared separately, outside this repository | Use the names, netIDs and module assignments in the [team table](../README.md#team). One presenter may cover all modules. The contribution slide must appear in the recording. |
-| Raw screen/audio recordings | Not created | Create only when recording starts; keep raw media outside the source checkout. |
-| Edited tutorial video | Not created | Pending recording, editing and review. |
-| Illinois Media Space URL | Pending recording and upload | Add the real URL to README and this checklist after verifying access. |
+| Raw screen/audio recordings | Kept outside this repository | Keep raw media outside the source checkout. |
+| Edited tutorial video | [Published on Illinois Media Space](https://mediaspace.illinois.edu/media/t/1_nkplco8g) | Completed. |
+| Illinois Media Space URL | [CrisisLens tutorial](https://mediaspace.illinois.edu/media/t/1_nkplco8g) | Added to the README and project documentation. |
 
 ## Verified preparation
 
@@ -30,7 +30,7 @@ Preparation updated: December 9, 2026. The web interface, API integration and re
 - [x] Startup instructions, user guide, narration and material inventory are present.
 - [x] The scripted browser sequence was rehearsed on December 6, 2026: both baselines, BM25 Filter/Boost, displayed scores, no-match query, restored results and help. No browser console errors were reported during that rehearsal.
 
-The checks above verify application behavior. Retrieval quality is documented separately in the [completed report](../reports/retrieval/REPORT.md); microphone quality and video access still require recording-stage checks. Detailed integration evidence is in [FRONTEND.md](FRONTEND.md#verification).
+Application behavior is documented in [FRONTEND.md](FRONTEND.md#verification), and retrieval quality is documented in the [completed report](../reports/retrieval/REPORT.md).
 
 The instructor clarification in Campuswire #401, “Project Final Code Tutorial,” allows one presenter and requires a slide explaining the distribution of development effort. Other members' recorded clips are optional.
 
@@ -46,9 +46,9 @@ The instructor clarification in Campuswire #401, “Project Final Code Tutorial,
 - [ ] Use BM25 P@10 / nDCG@10 = 0.893 / 0.667, TF-IDF = 0.867 / 0.592, and BM25 Boost = 0.873 / 0.677. Explain that Boost versus BM25 is not statistically significant on either metric.
 - [ ] Start from a fresh page, with **California Wildfires 2018**, **BM25**, **All categories**, and **10** results ready for the walkthrough.
 
-**Pause here until recording is requested.** This preparation task stops before creating screen/audio recordings.
+**Historical preparation note:** The following recording plan was written before publication.
 
-## During recording and editing — pending
+## Recording and editing checks
 
 - [ ] Capture startup, a baseline search, method comparison, Filter, Boost, no results, and successful recovery to the original query.
 - [ ] Show the boosted message's ID, original/final ranks, original score and ranking score at a readable size.
@@ -58,13 +58,10 @@ The instructor clarification in Campuswire #401, “Project Final Code Tutorial,
 - [ ] Review the full recording for readable text, correct settings, understandable audio, clipped words and accidental unrelated content. Trim waiting time without making separate searches appear simultaneous.
 - [ ] Check captions or transcript against technical terms, message IDs and numeric claims.
 
-## Upload and final handoff — pending
+## Upload and final handoff checks
 
-- [ ] Upload the reviewed tutorial to Illinois Media Space using the course's required access settings.
-- [ ] Test the actual share URL using the intended viewer access. Being able to play it in the uploader's signed-in session is not sufficient proof of viewer access.
-- [ ] Add the verified video URL to README and this document through the PR workflow.
 - [ ] Have the coordinator verify repository visibility and link access against the course requirements; the repository was private during this preparation.
 - [ ] Have the coordinator include the repository and video links in the original TextData proposal with `#report`, as specified in the team's task notes.
 - [ ] Keep each member's contribution/time record based on actual work; this checklist does not attest to anyone's hours.
 
-Recording, publishing, changing repository visibility and updating the course submission are separate actions still to be completed. E's code PR has merged. Further repository documentation changes and the eventual verified video link should go through a new PR; the separately prepared slides and solo speaking notes remain outside the repository.
+The video is published. Repository visibility and the TextData submission are separate handoff items. E's code PR has merged. The separately prepared slides and solo speaking notes remain outside the repository.
