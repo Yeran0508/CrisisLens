@@ -1,14 +1,14 @@
 # CrisisLens demonstration script
 
-Status: the search walkthrough was rehearsed in the live browser on December 6, 2026. Evaluation references and narration were updated on December 9 after PR #5 merged; the [software tutorial](https://mediaspace.illinois.edu/media/t/1_nkplco8g) has since been published. English narration is paired with Chinese operator notes. The walkthrough covers startup, baseline search, category modes, the no-result case and team contributions.
+Status: the search walkthrough was rehearsed in the live browser on December 6, 2026. Evaluation references and narration were updated on December 9 after PR #5 merged; the [software tutorial](https://mediaspace.illinois.edu/media/t/1_nkplco8g) has since been published. English narration is paired with English operator notes. The walkthrough covers startup, baseline search, category modes, the no-result case and team contributions.
 
 One presenter may speak for the team. Include a slide showing each member's development contribution in the recording, as required by the instructor clarification in Campuswire #401, “Project Final Code Tutorial.” The separately prepared solo presentation and speaking notes are kept outside this repository.
 
-Use the [recording checklist](RECORDING_CHECKLIST.md) before recording. The expected outputs below were checked on December 6, 2026 with D's `712e33d` API, 76,478 corpus messages and the branch's category predictions. Recheck the example if the corpus, model, retrieval parameters or API changes.
+The [recording checklist](RECORDING_CHECKLIST.md) preserves the preparation steps. The expected outputs below use the December 6, 2026 browser walkthrough with D's `712e33d` API, 76,478 corpus messages and the category predictions from that checkout.
 
 ## Scene 1 — purpose and startup
 
-**操作：** 展示 README 和用户指南。简要指出一次性安装命令与数据准备步骤，不必录完整下载过程。展示两个终端的启动命令，等待 API 启动完成，再打开 `http://127.0.0.1:5500/`。如果服务已在运行，展示已运行的命令即可，勿重复启动占用端口。页面应显示 `19 events · 10 categories`。
+**Operator notes:** Show the README and user guide. Point out the one-time installation and data preparation steps without waiting through a full download. Show the startup commands in two terminals, wait for the API to start, then open `http://127.0.0.1:5500/`. If the services are already running, show the existing terminals instead of starting duplicate processes. The page should show `19 events · 10 categories`.
 
 **Narration:**
 
@@ -27,7 +27,7 @@ Run these in **separate** terminals. Show only the relevant terminal content and
 
 ## Scene 2 — baseline search and method comparison
 
-**操作：** 选择下表设置后点击 **Search messages**。展开第一条结果的 **Scores and message ID**。随后只将 Method 改为 TF-IDF，再搜索；最后切回 BM25 并搜索，为下一段保持一致的基线。
+**Operator notes:** Select the settings below and click **Search messages**. Expand **Scores and message ID** on the first result. Change only Method to TF-IDF and search again. Return to BM25 and search once more before the category examples.
 
 | Setting | Value |
 | --- | --- |
@@ -43,21 +43,21 @@ Run these in **separate** terminals. Show only the relevant terminal content and
 >
 > Now I keep the event and query fixed and change the retrieval method to TF-IDF. This allows us to compare the returned order. Scores from these two methods use different scales, so a larger number across methods does not mean a better result. I switch back to BM25 for the category examples.
 
-**核对：** 两次基线均显示 10 条。当前快照中两种方法的第一条都是 `tw_1064643660346613762`；不应声称更换方法必然改变第一条。对照后续消息的 ID 或顺序说明比较方式即可，不把词法匹配等同于人工相关性判断。
+**Expected output:** Both baseline searches return 10 results. In this example, both methods rank `tw_1064643660346613762` first. Compare later message IDs or positions; changing methods does not necessarily change the top result. Keyword matching alone does not establish relevance.
 
 ## Scene 3 — filter by predicted category
 
-**操作：** 保持事件、关键词、BM25 和 Top 10。选择 **Injured or dead people**，Category mode 选择 **Filter · keep this category**，然后搜索。展示前几条的类别标签。
+**Operator notes:** Keep the same event, keywords, BM25 and Top 10. Select **Injured or dead people**, choose **Filter · keep this category**, and search. Show the category labels on the first few results.
 
 **Narration:**
 
 > Suppose we want messages about injuries or deaths. Filter keeps only messages predicted in that category. It preserves their baseline retrieval order and applies the result limit after filtering. These labels come from the classifier, so a classification error can hide a relevant message.
 
-**核对：** 所有返回卡片都应标记 `Predicted · Injured or dead people`。当前示例有 10 条，第一条 ID 是 `tw_1070377277630922752`，基线排名为 3。
+**Expected output:** Every result is labeled `Predicted · Injured or dead people`. This example returns 10 results; the first is `tw_1070377277630922752`, originally at baseline rank 3.
 
 ## Scene 4 — boost and explain the ranking
 
-**操作：** 将 Category mode 改为 **Boost · prioritize this category** 并搜索。展示摘要中的 `Category score × 1.5`、首条的 `Baseline #3 → #1`，展开其详情。指出仍然保留其他类别的消息。
+**Operator notes:** Change Category mode to **Boost · prioritize this category** and search. Show `Category score × 1.5` in the summary and `Baseline #3 → #1` on the first result, then expand its details. Point out that messages from other categories remain eligible.
 
 **Narration:**
 
@@ -81,17 +81,17 @@ This query is Q03 in the completed evaluation. Its nDCG@10 is 0.422 for BM25 and
 
 ## Scene 5 — no results and recovery
 
-**操作：** 先切回 **All categories**，输入 `zzzzqxvnonexistentword98765` 并搜索，展示 **No matching messages**。恢复 `death toll and injuries`，再搜索。可短暂打开 **How to use**，然后关闭。
+**Operator notes:** Select **All categories**, search for `zzzzqxvnonexistentword98765`, and show **No matching messages**. Restore `death toll and injuries` and search again. Optionally open and close **How to use**.
 
 **Narration:**
 
 > A query with no matching terms produces a clear empty state. It does not mean the server failed. We can broaden the keywords or choose another event. Restoring the original query brings back the results. The help button explains the controls, and the user guide also covers connection errors and restarting the services.
 
-**核对：** 无结果时显示 `0 messages shown`，没有连接错误提示；恢复后显示 10 条。连接失败与恢复已经单独验证，主视频无需专门中断服务。
+**Expected output:** The empty search shows `0 messages shown` without a connection error. The restored query returns 10 results. There is no need to interrupt the service in this walkthrough.
 
 ## Scene 6 — implementation and evidence
 
-**操作：** 展示 README 的模块文档入口、分类报告和检索评测报告。由同一位讲解者按下面顺序说明实现与结果，无需其他成员提供录音片段。讲清评测范围，再展示团队贡献页。
+**Operator notes:** Show the module documentation links in the README, the classification report and the retrieval report. One presenter can explain the implementation and results in the order below. State the evaluation scope before showing the team contribution slide.
 
 **Narration:**
 
@@ -119,10 +119,10 @@ Source links for narration: [A: data](DATA_PIPELINE.md), [data counts](../report
 
 ## End frame — team contributions
 
-**操作：** 展示团队贡献页，并由讲解者说明每位成员实际完成的模块。姓名、netID 和分工统一使用 [README 的团队表](../README.md#team)：A — Yeran Zeng（yeranz2），B — Peiyang Tian（tian32），C — Wenjie Che（wenjiec4），D — Ruixuan Zhang（rz44），E — Wei Liu（weil15）。检索部分应包含检索实现、评测脚本和三种方法的对比报告。不要编造个人工时或贡献百分比。口头指出 README 和 User guide，录制后再按清单完成回看、剪辑、上传与链接权限核验。
+**Operator notes:** Show the team contribution slide and describe each member's completed module using the [README team table](../README.md#team): A — Yeran Zeng (`yeranz2`), B — Peiyang Tian (`tian32`), C — Wenjie Che (`wenjiec4`), D — Ruixuan Zhang (`rz44`) and E — Wei Liu (`weil15`). Include retrieval implementation, the evaluation script and the three-method report under B. Do not invent individual hours or contribution percentages. Point viewers to the README and user guide.
 
 **Narration:**
 
 > To try CrisisLens, follow the setup and user guide linked from the README. They explain how to start both services, run a search, compare methods, and inspect category-aware results.
 
-Use the verified retrieval figures above. The published video is available at [Illinois Media Space](https://mediaspace.illinois.edu/media/t/1_nkplco8g).
+Use the retrieval figures above. The published video is available at [Illinois Media Space](https://mediaspace.illinois.edu/media/t/1_nkplco8g).

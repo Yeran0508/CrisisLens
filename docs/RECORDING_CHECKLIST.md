@@ -9,7 +9,7 @@ Preparation updated: December 9, 2026. The web interface, API integration and re
 | Working web interface | [`frontend/`](../frontend/) | Available; serves local HTML/CSS/JavaScript and calls D's API. |
 | Startup and implementation notes | [FRONTEND.md](FRONTEND.md) | Available; includes tested API behavior and local startup commands. |
 | User tutorial | [USER_GUIDE.md](USER_GUIDE.md) | Prepared; covers startup, controls, result interpretation and recovery. |
-| Recording sequence and narration | [DEMO_SCRIPT.md](DEMO_SCRIPT.md) | Prepared; English narration with Chinese operator notes and expected outputs. |
+| Recording sequence and narration | [DEMO_SCRIPT.md](DEMO_SCRIPT.md) | Prepared; English narration, operator notes and expected outputs. |
 | A's source material | [DATA_PIPELINE.md](DATA_PIPELINE.md), [data statistics](../reports/data_stats.md) | Available in the repository; use these for corpus and split claims. |
 | B's source material | [RETRIEVAL.md](RETRIEVAL.md), [retrieval report](../reports/retrieval/REPORT.md), [metrics](../reports/retrieval/metrics.json) | Complete Top-10 comparison of BM25, TF-IDF and category boost over 15 queries and 318 judged pairs. |
 | C's source material | [CLASSIFICATION.md](CLASSIFICATION.md), [evaluation report](../reports/classification/REPORT.md) | Available; use held-out results with their stated scope. |

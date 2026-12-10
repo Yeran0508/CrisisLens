@@ -54,7 +54,7 @@ The page must be served over HTTP because it uses JavaScript modules. `frontend/
 4. Expand **Scores and message ID** to inspect the original retrieval score, ranking score, baseline rank and stable message ID. Under Boost, changed ranks are also shown beside the category.
 5. The count is the number returned by this request, not the total number of matching messages. The API does not expose pagination or a total-hit count.
 
-The header's **How to use** button explains these controls. The initial **Try a wildfire search** action uses the actual `california_wildfires_2018` event and `death toll and injuries` query from D's examples. Selecting `injured_or_dead_people` lets you inspect filter and boost behavior for the same query. Verify current ranks before recording a demonstration.
+The header's **How to use** button explains these controls. The initial **Try a wildfire search** action uses the actual `california_wildfires_2018` event and `death toll and injuries` query from D's examples. Selecting `injured_or_dead_people` lets you inspect filter and boost behavior for the same query. The example ranks below correspond to the documented local walkthrough.
 
 ## API mapping and state
 
